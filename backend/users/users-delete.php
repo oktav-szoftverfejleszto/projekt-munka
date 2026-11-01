@@ -7,7 +7,7 @@ require_once "../shared/database_connection.php";
 
 
 $id = $_GET["id"];
-$sql = "update users set deleted = NOW() where id = ?;";
+$sql = "update users set deleted_at = NOW() where id = ?;";
 $stmt = $conn->prepare($sql);
 $stmt->bind_param("i", $id);
 if ($stmt->execute()) {

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products</title>
+    <!-- <link rel="stylesheet" href="products.css"> -->
+</head>
+
+<body>
+    <h1>Products</h1>
+    <div id="search">
+        <label for="name">Name:</label>
+        <input type="text" id="name" placeholder="Search by name...">
+        <label for="description">Description:</label>
+        <input type="text" id="description" placeholder="Search by description...">
+        <button class="create-btn" id="createBtn">Create Product</button>
+    </div>
+
+    <div id="products-list">
+        <p id="no-data" style="display:none;">No data found.</p>
+        <table id="products-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Description</th>
+                    <th>Pic Path </th>
+                    <th style="width: 100px;">Actions</th>
+                </tr>
+            </thead>
+            <tbody id="table-body">
+            </tbody>
+        </table>
+    </div>
+
+    <dialog id="editDialog">
+        <form id="editForm">
+            <label>
+                Name:
+                <input type="text" id="editName">
+            </label>
+
+            <label>
+                Description:
+                <input type="text" id="editDescription">
+            </label>
+
+            <label>
+                Pic Path:
+                <input type="text" id="editPicpath">
+            </label>
+
+
+            <button type="submit">Save</button>
+            <button type="button" id="cancelEditBtn">Cancel</button>
+        </form>
+    </dialog>
+
+    <dialog id="createDialog">
+        <form id="createForm">
+            <label>
+                Name:
+                <input type="text" id="createName">
+            </label>
+
+            <label>
+                Description:
+                <input type="text" id="createDescription">
+            </label>
+
+            <label>
+                Pic Path:
+                <input type="text" id="createPicpath">
+            </label>
+
+            <button type="submit">Save</button>
+            <button type="button" id="cancelCreateBtn">Cancel</button>
+        </form>
+    </dialog>
+
+    <!-- <script type="module" src="./products.js"></script> -->
+</body>
+
+</html>

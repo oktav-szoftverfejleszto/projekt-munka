@@ -1,0 +1,15 @@
+body{            
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+#doboz{
+    height: 150px;
+    width: 250px;
+    background-color: rgb(203, 245, 255);
+    padding: 10px;
+    border: black 1px solid;
+    border-radius: 5px;
+}

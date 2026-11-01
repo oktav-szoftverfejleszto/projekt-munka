@@ -20,6 +20,6 @@ if ($result->num_rows === 0) {
 } else {
     $row = $result->fetch_assoc();
     $_SESSION["email"] = $row["email"];
-    header("location: ../students/students.html");
+    header("location: ../../frontend/products/products.html");
     exit();
 }

@@ -12,7 +12,7 @@ $email = $_POST['email'] ?? '';  // ha a POST tömbben nincs email mező akkor l
 $user_level = $_POST['user_level'] ?? 0;
 
 
-$sql = "select * from users where email like ? and user_level > ? order by id asc";
+$sql = "select * from users where email like ? and user_level >= ? and deleted_at is null order by id asc";
 
 $stmt = $conn->prepare($sql);
 $email = "%" . $email . "%"; //benne van

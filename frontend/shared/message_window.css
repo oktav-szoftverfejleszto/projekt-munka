@@ -1,0 +1,24 @@
+#messageWindow {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: rgb(0, 0, 0);
+    background-color: rgb(174, 174, 72);
+    padding: 15px;
+    border-radius: 5px;
+    text-align: center;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
+}
+
+#messageWindowCloseButton {
+    background-color: aqua;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 20px;
+    transition: all 1s ease;
+}
+
+#messageWindowCloseButton:hover {
+    background-color: rgb(95, 95, 254);
+}

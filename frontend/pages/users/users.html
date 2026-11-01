@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Users</title>
+    <!-- <link rel="stylesheet" href="users.css"> -->
+</head>
+
+<body>
+    <h1>Users</h1>
+    <div id="search">
+        <label for="email">Email:</label>
+        <input type="email" id="email" placeholder="Search by email...">
+        <label for="userLevel">User Level:</label>
+        <input type="text" id="userLevel" placeholder="Search by user level...">
+        <button class="create-btn" id="createBtn">Create User</button>
+    </div>
+
+    <div id="users-list">
+        <p id="no-data" style="display:none;">No data found.</p>
+        <table id="users-table">
+            <thead>
+                <tr>
+                    <th>Email</th>
+                    <th>User Level</th>
+                    <th style="width: 100px;">Actions</th>
+                </tr>
+            </thead>
+            <tbody id="table-body">
+            </tbody>
+        </table>
+    </div>
+
+    <dialog id="editDialog">
+        <form id="editForm">
+            <label>
+                Email:
+                <input type="email" id="editEmail">
+            </label>
+
+            <label>
+                User Level:
+                <input type="text" id="editUserLevel">
+            </label>
+
+            <button type="submit">Save</button>
+            <button type="button" id="cancelEditBtn">Cancel</button>
+        </form>
+    </dialog>
+
+    <dialog id="createDialog">
+        <form id="createForm">
+            <label>
+                Email:
+                <input type="email" id="createEmail">
+            </label>
+
+            <label>
+                User Level:
+                <input type="text" id="createUserLevel">
+            </label>
+
+            <button type="submit">Save</button>
+            <button type="button" id="cancelCreateBtn">Cancel</button>
+        </form>
+    </dialog>
+
+    <!-- <script type="module" src="./users.js"></script> -->
+</body>
+
+</html>
