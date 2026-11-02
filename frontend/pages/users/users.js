@@ -10,6 +10,7 @@ export function init() {
 
 function searchUsers() {
     const email = document.getElementById('email').value;
+    const name = document.getElementById('name').value;
     const userLevel = parseInt(document.getElementById('userLevel').value) || 0;
     const xhr = new XMLHttpRequest();
     xhr.open('POST', `${API_URL}/${USERS_URL}/users-get.php`, true);
@@ -20,7 +21,7 @@ function searchUsers() {
         }
     };
     xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-    const params = `email=${encodeURIComponent(email)}&user_level=${encodeURIComponent(userLevel)}`;
+    const params = `email=${encodeURIComponent(email)}&name=${encodeURIComponent(name)}&user_level=${encodeURIComponent(userLevel)}`;
     xhr.send(params);
 }
 
@@ -41,6 +42,7 @@ function showTable(inputData) {
         const row = document.createElement("tr");
         row.dataset.id = line.id;
         row.innerHTML = `
+            <td>${line.name}</td>
             <td>${line.email}</td>
             <td>${line.user_level}</td>
             <td>
@@ -112,8 +114,10 @@ function getUserById(id) {
             console.log("edit data:", data);
             const dialog = document.getElementById("editDialog");
             dialog.dataset.id = id.toString();
+            const editName = document.getElementById('editName');
             const editEmail = document.getElementById('editEmail');
             const editUserLevel = document.getElementById('editUserLevel');
+            editName.value = data.name;
             editEmail.value = data.email;
             editUserLevel.value = data.user_level;
             dialog.showModal();
@@ -143,6 +147,7 @@ function saveEditUser(event) {
     const dialog = document.getElementById("editDialog");
     const id = Number(dialog.dataset.id);
     const email = document.getElementById("editEmail").value;
+    const name = document.getElementById("editName").value;
     const userLevel = document.getElementById("editUserLevel").value;
     const xhr = new XMLHttpRequest();
     xhr.open('POST', `${API_URL}/${USERS_URL}/users-update.php?id=` + id, true);
@@ -152,7 +157,7 @@ function saveEditUser(event) {
         }
     };
     xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-    const params = `email=${encodeURIComponent(email)}&user_level=${encodeURIComponent(userLevel)}`;
+    const params = `name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}&user_level=${encodeURIComponent(userLevel)}`;
     xhr.send(params);
     dialog.close();
 }
@@ -167,10 +172,11 @@ function showCreateDialog() {
 function saveCreateUser(event) {
     event.preventDefault(); // Prevent the form from submitting normally
     const dialog = document.getElementById("createDialog");
+    const name = document.getElementById("createName").value;
     const email = document.getElementById("createEmail").value;
     const userLevel = document.getElementById("createUserLevel").value;
     // Here you would typically send the data to your server
-    console.log(`Create user: ${email}, ${userLevel}`);
+    console.log(`Create user: ${name}, ${email}, ${userLevel}`);
     const xhr = new XMLHttpRequest();
     xhr.open('POST', `${API_URL}/${USERS_URL}/users-create.php`, true);
     xhr.onreadystatechange = function () {
@@ -181,6 +187,6 @@ function saveCreateUser(event) {
         }
     };
     xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-    const params = `email=${encodeURIComponent(email)}&user_level=${encodeURIComponent(userLevel)}`;
+    const params = `name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}&user_level=${encodeURIComponent(userLevel)}`;
     xhr.send(params);
 }

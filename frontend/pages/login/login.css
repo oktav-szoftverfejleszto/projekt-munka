@@ -1,15 +1,111 @@
-body{            
+.login-container {
+    min-height: calc(100vh - 100px);
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    padding: 30px 16px;
+    box-sizing: border-box;
 }
 
-#doboz{
-    height: 150px;
-    width: 250px;
-    background-color: rgb(203, 245, 255);
-    padding: 10px;
-    border: black 1px solid;
-    border-radius: 5px;
+#doboz {
+    width: 100%;
+    max-width: 400px;
+    padding: 40px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+    box-sizing: border-box;
+}
+
+#doboz h2 {
+    margin: 0 0 10px;
+    color: #1e293b;
+    font-size: 28px;
+    text-align: center;
+}
+
+.subtitle {
+    margin: 0 0 30px;
+    color: #64748b;
+    font-size: 14px;
+    text-align: center;
+}
+
+#doboz form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+#doboz input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 15px;
+    outline: none;
+    transition: 0.2s;
+}
+
+#doboz input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+#doboz button {
+    padding: 14px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#doboz button:hover {
+    background: #1d4ed8;
+}
+
+.separator {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 25px 0;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.separator::before,
+.separator::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #e2e8f0;
+}
+
+.register-text {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+    text-align: center;
+}
+
+.register-text a {
+    color: #2563eb;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.register-text a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    #doboz {
+        padding: 28px 22px;
+    }
 }

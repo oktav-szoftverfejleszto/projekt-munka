@@ -1,9 +1,6 @@
 <?php
 
 require_once "../shared/database_connection.php";
-// require_once "../shared/auth_guard.php";
-
-// requireLogin();
 
 
 $id = $_GET["id"];

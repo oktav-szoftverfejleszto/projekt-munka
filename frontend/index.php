@@ -1,5 +1,15 @@
 <?php
 $pages = [
+    'login' => [
+        'html' => 'pages/login/login.html',
+        'css'  => 'pages/login/login.css',
+        'js'   => 'pages/login/login.js'
+    ],
+    'registration' => [
+        'html' => 'pages/registration/registration.html',
+        'css'  => 'pages/registration/registration.css',
+        'js'   => 'pages/registration/registration.js'
+    ],
     'products' => [
         'html' => 'pages/products/products.html',
         'css'  => 'pages/products/products.css',
@@ -22,10 +32,10 @@ $pages = [
     ]
 ];
 
-$page = $_GET['page'] ?? 'products';
+$page = $_GET['page'] ?? 'login';
 
 if (!array_key_exists($page, $pages)) {
-    $page = 'products';
+    $page = 'login';
 }
 
 $currentPage = $pages[$page];
@@ -39,6 +49,7 @@ $currentPage = $pages[$page];
     <title>My Website</title>
 
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/frontend/shared/message_window.css">
     <link rel="stylesheet" href="<?= htmlspecialchars($currentPage['css']) ?>">
 </head>
 
@@ -49,12 +60,14 @@ $currentPage = $pages[$page];
             My Website
         </div>
 
-        <nav>
-            <a href="?page=products">Products</a>
-            <a href="?page=users">Users</a>
-            <a href="?page=contact-table">Contact Table</a>
-            <a href="?page=contact-form">Contact Us</a>
-        </nav>
+        <?php if ($page !== 'login' && $page !== 'registration') : ?>
+            <nav>
+                <a href="?page=products">Products</a>
+                <a href="?page=users">Users</a>
+                <a href="?page=contact-table">Contact Table</a>
+                <a href="?page=contact-form">Contact Us</a>
+            </nav>
+        <?php endif; ?>
     </header>
 
     <main>
@@ -63,11 +76,14 @@ $currentPage = $pages[$page];
         ?>
     </main>
 
+    <div id="messageWindow" class="message-window"></div>
+
     <footer class="footer">
         <span>© 2026 My Website</span>
         <span>All rights reserved.</span>
     </footer>
 
+    <script type="module" src="/frontend/shared/message_window.js"></script>
     <script type="module" src="<?= htmlspecialchars($currentPage['js']) ?>"></script>
 
 </body>

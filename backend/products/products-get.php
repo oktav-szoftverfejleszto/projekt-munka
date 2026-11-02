@@ -1,9 +1,6 @@
 <?php
 
 require_once "../shared/database_connection.php";
-// require_once "../shared/auth_guard.php";
-
-// requireLogin();
 
 
 $conn->set_charset("utf8");

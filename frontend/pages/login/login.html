@@ -5,19 +5,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
-    <link rel="stylesheet" href="login.css">
 </head>
 
 <body>
-    <div id="messageWindow"></div>
-    <div id="doboz">
-        <form action="../../backend/account_handling/login.php" method="post">
-            <input type="email" name="email" id="email" required placeholder="Email">
-            <input type="password" name="password" id="password" required placeholder="Password">
-            <button type="submit">Login</button>
-        </form>
-    </div>
-    <script type="module" src="./login.js"></script>
+    <main class="login-container">
+        <div id="doboz">
+            <h2>Welcome back</h2>
+            <p class="subtitle">Please enter your details to sign in.</p>
+
+            <form id="loginForm" action="../../backend/account_handling/login.php" method="post">
+                <input type="email" name="email" id="email" required placeholder="Email">
+                <input type="password" name="password" id="password" required placeholder="Password">
+                <button type="submit">Login</button>
+            </form>
+
+            <div class="separator">
+                <span>OR</span>
+            </div>
+
+            <p class="register-text">
+                Don't have an account?
+                <a href="?page=registration">Register here</a>
+            </p>
+        </div>
 </body>
 
 </html>
