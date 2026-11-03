@@ -7,8 +7,30 @@ const passwordInput = document.getElementById("password");
 
 loginForm.addEventListener('submit', function (event) {
     event.preventDefault();
-    login();
+      if (!validateForm()) {
+    login();}
 });
+
+function validateForm() {
+    let error = '';
+
+    if (emailInput.value === '') {
+        error += 'Email is required.\n';
+    }
+    if (!emailInput.value.includes('@') || !emailInput.value.includes('.')) {
+        error += 'Must be valid email address.\n';
+    }
+    if (passwordInput.value === '') {
+        error += 'Password is required.\n';
+    }
+
+    if (error == "")
+        return true;
+    else {
+        showMessage(error);
+        return false;
+    }
+}
 
 function login() {
     const xhr = new XMLHttpRequest();
