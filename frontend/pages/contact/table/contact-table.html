@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacts</title>
+</head>
+
+<body>
+
+    <h1>Contacts</h1>
+    <div id="search">
+        <label for="topic">Topic:</label>
+        <input type="text" id="topic" placeholder="Search by topic...">
+
+        <div id="userContainer">
+            <label for="user">Select user:</label>
+            <select id="user" name="user">
+                <option value="">-- Select a user --</option>
+            </select>
+        </div>
+        <div id="productContainer">
+            <label for="product">Select product:</label>
+            <select id="product" name="product">
+                <option value="">-- Select a product --</option>
+            </select>
+        </div>
+
+    </div>
+
+    <div id="contacts-list">
+        <p id="no-data" style="display:none;">No data found.</p>
+        <table id="contacts-table">
+            <thead>
+                <tr>
+                    <th>User Name</th>
+                    <th>Topic</th>
+                    <th>Product Name</th>
+                    <th style="width: 100px;">Actions</th>
+                </tr>
+            </thead>
+            <tbody id="table-body">
+            </tbody>
+        </table>
+    </div>
+
+
+
+</body>
+
+</html>
