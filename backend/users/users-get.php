@@ -9,7 +9,7 @@ $name = $_POST['name'] ?? '';
 $user_level = $_POST['user_level'] ?? 0;
 
 
-$sql = "select * from users where email like ? and name like ? and user_level >= ? and deleted_at is null order by id asc";
+$sql = "select * from users where email like ? and name like ? and (? = 0 OR user_level = ?) and deleted_at is null order by id asc";
 
 $stmt = $conn->prepare($sql);
 $email = "%" . $email . "%"; //benne van
@@ -18,7 +18,7 @@ $name = "%" . $name . "%"; //benne van
 //$email = "%" . $email; // így végződik
 
 $user_level = $user_level + 0; // Ensure it's a number
-$stmt->bind_param("ssi", $email, $name, $user_level);
+$stmt->bind_param("ssii", $email, $name, $user_level, $user_level);
 
 $stmt->execute();
 $result = $stmt->get_result();
