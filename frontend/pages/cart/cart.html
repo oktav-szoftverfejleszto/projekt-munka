@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart</title>
+</head>
+
+<body>
+    <h1>Shopping Cart</h1>
+
+    <div id="cart-list">
+        <p id="no-data" style="display:none;">Cart is empty.</p>
+        <table id="cart-table">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th style="width: 100px;">Actions</th>
+                </tr>
+            </thead>
+            <tbody id="table-body">
+            </tbody>
+        </table>
+
+        <div>
+            <button class="checkout-btn" id="checkoutBtn">Checkout</button>
+        </div>
+        <div>
+            <button class="emptycart-btn" id="emptyBtn">Empty Cart</button>
+        </div>
+    </div>
+
+    <dialog id="confirmDialog">
+        <div class="dialog-content">
+            <h3>Confirmation</h3>
+
+             <p id="confirmMessage"></p>
+
+            <div class="dialog-actions">
+                <button type="button" id="cancelConfirm">Cancel</button>
+
+                <button type="button" id="confirmAction" class="btn-confirm">Yes</button>
+            </div>
+        </div>
+    </dialog>
+</body>
+
+</html>

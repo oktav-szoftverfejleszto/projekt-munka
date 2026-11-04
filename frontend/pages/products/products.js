@@ -1,4 +1,4 @@
-import { API_URL, PRODUCTS_URL } from "../../shared/api.js";
+import { API_URL, PRODUCTS_URL, CART_URL } from "../../shared/api.js";
 
 "use strict";
 
@@ -48,6 +48,9 @@ function showTable(inputData) {
                 <button class="delete-btn" data-id="${line.id}">
                     Delete
                 </button>
+                <button class="addtocart-btn" data-id="${line.id}">
+                    Add to Cart
+                </button>
             </td>
         `;
         tbody.appendChild(row);
@@ -95,6 +98,9 @@ function initTableEvents() {
         }
         if (target.classList.contains("edit-btn")) {
             getProductById(id);
+        }
+        if (target.classList.contains("addtocart-btn")) {
+            addToCart(id);
         }
     });
 }
@@ -171,7 +177,6 @@ function saveCreateProduct(event) {
     const name = document.getElementById("createName").value;
     const description = document.getElementById("createDescription").value;
     const picpath = document.getElementById("createPicpath").value;
-    // Here you would typically send the data to your server
     console.log(`Create product: ${name}, ${description}, ${picpath}`);
     const xhr = new XMLHttpRequest();
     xhr.open('POST', `${API_URL}/${PRODUCTS_URL}/products-create.php`, true);
@@ -184,5 +189,18 @@ function saveCreateProduct(event) {
     };
     xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
     const params = `name=${encodeURIComponent(name)}&description=${encodeURIComponent(description)}&picpath=${encodeURIComponent(picpath)}`;
+    xhr.send(params);
+}
+
+function addToCart(id) {
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', `${API_URL}/${CART_URL}/cart-add.php?id=` + id, true);
+    xhr.onreadystatechange = function () {
+        if (xhr.readyState === 4 && xhr.status === 200) {
+            console.log(`Product with ID: ${id} added to cart`);
+        }
+    };
+    xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+    const params = `product_id=${encodeURIComponent(id)}`;
     xhr.send(params);
 }

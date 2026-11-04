@@ -4,9 +4,9 @@
 
 Hátralévő feladatok
 
-- CART működése
+- CART működése -> checkout
   - nem kell email küldés, elég csak kosárba tenni és onnan pl admin oldalról pipálni
-- Contact table detail és done
+- Order -> table dolgai
 - Authorizáció
   - user_level alapján szétválasztani a megjelenítendő html contentet (ehhez sajnos nem lehet tiszta html file, vegyíteni kell majd :( )
   - Külön menüpontok ez alapján

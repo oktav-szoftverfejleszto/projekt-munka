@@ -1,0 +1,161 @@
+import { API_URL, CART_URL } from "../../shared/api.js";
+import { getProductsHelper } from "../../shared/helper.js";
+import { showMessage } from "../../shared/message_window.js";
+
+"use strict";
+
+let products = [];
+let cartItems = [];
+
+const table = document.getElementById("cart-table");
+const message = document.getElementById("no-data");
+const tbody = document.getElementById("table-body");
+
+export function init() {
+    getCartItems();
+}
+
+document.addEventListener("DOMContentLoaded", async () => {
+
+    await getProducts();
+    getCartItems();
+
+    initConfirmDialog();
+    tableEventListeners();
+
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
+        confirmAction(() => {
+            checkout();
+        }, "Are you sure you want to place this order?");
+    });
+    document.getElementById("emptyBtn").addEventListener("click", () => {
+        confirmAction(() => {
+            emptyCart();
+        }, "Are you sure you want to empty the cart?");
+    });
+});
+
+function getCartItems() {
+    tbody.innerHTML = "";
+    const xhr = new XMLHttpRequest();
+    xhr.open('GET', `${API_URL}/${CART_URL}/cart-get.php`, true);
+    xhr.onreadystatechange = function () {
+        if (xhr.readyState === 4 && xhr.status === 200) {
+            const data = JSON.parse(xhr.responseText);
+            showTable(data.cart);
+        }
+    };
+    xhr.send();
+}
+
+function showTable(data) {
+    cartItems = Object.entries(data);
+
+    if (cartItems.length === 0) {
+        table.style.display = "none";
+        message.style.display = "block";
+        return;
+    }
+
+    for (const item of cartItems) {
+        let productName = "";
+        for (const product of products) {
+            if (product.id === parseInt(item[0])) {
+                productName = product.name;
+                break;
+            }
+        }
+
+        const row = document.createElement("tr");
+        row.dataset.id = item[0];
+        row.innerHTML = `
+        <td>${productName}</td>
+        <td>${item[1]}</td>
+        <td>
+            <button class="remove-btn" data-id="${item[0]}">
+                Remove
+            </button>
+        </td>
+        `;
+        tbody.appendChild(row);
+    }
+}
+
+async function getProducts() {
+    products = await getProductsHelper();
+}
+
+
+function initConfirmDialog() {
+    const dialog = document.getElementById("confirmDialog");
+    const cancelBtn = document.getElementById("cancelConfirm");
+    const confirmBtn = document.getElementById("confirmAction");
+
+    let confirmCallback = null;
+
+    window.confirmAction = function (callback, message) {
+        confirmCallback = callback;
+        document.getElementById("confirmMessage").textContent = message;
+        dialog.showModal();
+    };
+
+    cancelBtn.addEventListener("click", () => {
+        dialog.close();
+        confirmCallback = null;
+    });
+
+    confirmBtn.addEventListener("click", async () => {
+        const callback = confirmCallback;
+        confirmCallback = null;
+        dialog.close();
+
+        if (callback) {
+            await callback();
+        }
+    });
+}
+
+function tableEventListeners() {
+    tbody.addEventListener("click", (event) => {
+        const removeBtn = event.target.closest(".remove-btn");
+
+        if (removeBtn) {
+            const productId = removeBtn.dataset.id;
+            removeCartItem(productId);
+            return;
+        }
+    })
+}
+
+function removeCartItem(id) {
+    console.log("decrease cart:", id)
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', `${API_URL}/${CART_URL}/cart-remove.php?id=` + id, true);
+    xhr.onreadystatechange = function () {
+        if (xhr.readyState === 4 && xhr.status === 200) {
+            console.log(`1 pc of product with ID: ${id} removed from cart`);
+            getCartItems();
+        }
+    };
+    xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+    const params = `product_id=${encodeURIComponent(id)}`;
+    xhr.send(params);
+}
+
+
+function checkout() {
+    console.log("hello", cartItems)
+}
+
+function emptyCart() {
+    const xhr = new XMLHttpRequest();
+    xhr.open('GET', `${API_URL}/${CART_URL}/cart-delete.php`, true);
+    xhr.onreadystatechange = function () {
+        if (xhr.readyState === 4 && xhr.status === 200) {
+            getCartItems();
+            showMessage("Cart is cleared");
+        }
+    };
+    xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+    xhr.send();
+}

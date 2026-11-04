@@ -20,6 +20,16 @@ $pages = [
         'css'  => 'pages/users/users.css',
         'js'   => 'pages/users/users.js'
     ],
+    'cart' => [
+        'html' => 'pages/cart/cart.html',
+        'css'  => 'pages/cart/cart.css',
+        'js'   => 'pages/cart/cart.js'
+    ],
+    'orders' => [
+        'html' => 'pages/orders/orders.html',
+        'css'  => 'pages/orders/orders.css',
+        'js'   => 'pages/orders/orders.js'
+    ],
     'contact-table' => [
         'html' => 'pages/contact/table/contact-table.html',
         'css'  => 'pages/contact/table/contact-table.css',
@@ -64,6 +74,8 @@ $currentPage = $pages[$page];
             <nav>
                 <a href="?page=products">Products</a>
                 <a href="?page=users">Users</a>
+                <a href="?page=cart">Cart</a>
+                <a href="?page=orders">Orders</a>
                 <a href="?page=contact-table">Contact Table</a>
                 <a href="?page=contact-form">Contact Us</a>
             </nav>
