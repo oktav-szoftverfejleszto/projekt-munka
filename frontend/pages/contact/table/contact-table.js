@@ -1,17 +1,37 @@
 import { API_URL, CONTACTS_URL, USERS_URL, PRODUCTS_URL } from "../../../shared/api.js";
+import { getProductsHelper } from "../../../shared/helper.js";
 
 "use strict";
 
 const topic = document.getElementById('topic');
 const userSelect = document.getElementById('user');
 const productSelect = document.getElementById('product');
+const table = document.getElementById("contacts-table");
+const message = document.getElementById("no-data");
+const tbody = document.getElementById("table-body");
 
 let users = [];
 let products = [];
+let inputData;
 
 export function init() {
     searchContacts();
 }
+
+document.addEventListener("DOMContentLoaded", async () => {
+
+    userSelect.addEventListener("change", searchContacts);
+    productSelect.addEventListener("change", searchContacts);
+    topic.addEventListener("input", searchContacts);
+
+    initConfirmDialog();
+    initDetailDialog();
+    tableEventListeners();
+
+    await getUsers();
+    await getProducts();
+    searchContacts();
+});
 
 function searchContacts() {
 
@@ -29,12 +49,7 @@ function searchContacts() {
 }
 
 function showTable(data) {
-    console.log("showTable called");
-    let inputData = data;
-
-    const table = document.getElementById("contacts-table");
-    const message = document.getElementById("no-data");
-    const tbody = document.getElementById("table-body");
+    inputData = data;
     if (inputData.length === 0) {
         table.style.display = "none";
         message.style.display = "block";
@@ -55,7 +70,10 @@ function showTable(data) {
                 item.product_name = product.name;
                 break;
             }
+        }
 
+        if (item.handled_at === null || item.handled_at === "") {
+            item.handled_at = "-";
         }
     }
     table.style.display = "table";
@@ -67,22 +85,22 @@ function showTable(data) {
         row.innerHTML = `
         <td>${line.user_name}</td>
         <td>${line.topic}</td>
-            <td>${line.product_name}</td>
-            <td>
-                <button class="edit-btn" data-id="${line.id}">
-                    Detail
-                </button>
-                <button class="delete-btn" data-id="${line.id}">
-                    Done
-                </button>
-            </td>
+        <td>${line.product_name}</td>
+        <td>${line.handled_at}</td>
+        <td>
+            <button class="detail-btn" data-id="${line.id}">
+                Detail
+            </button>
+            <button class="mark-btn" data-id="${line.id}">
+                Mark
+            </button>
+        </td>
         `;
         tbody.appendChild(row);
     }
 }
 
 async function getUsers() {
-    console.log("getUsers called");
     const response = await fetch(`${API_URL}/${USERS_URL}/users-get.php`);
     users = await response.json();
     for (const user of users) {
@@ -94,9 +112,7 @@ async function getUsers() {
 }
 
 async function getProducts() {
-    console.log("getProducts called");
-    const response = await fetch(`${API_URL}/${PRODUCTS_URL}/products-get.php`);
-    products = await response.json();
+    products = await getProductsHelper();
     for (const product of products) {
         const option = document.createElement('option');
         option.value = product.id;
@@ -105,19 +121,80 @@ async function getProducts() {
     }
 }
 
-document.addEventListener("DOMContentLoaded", async () => {
+function initConfirmDialog() {
+    const dialog = document.getElementById("confirmDialog");
+    const cancelBtn = document.getElementById("cancelConfirm");
+    const confirmBtn = document.getElementById("confirmAction");
 
-    userSelect.addEventListener("change", searchContacts);
-    productSelect.addEventListener("change", searchContacts);
-    topic.addEventListener("input", searchContacts);
+    let confirmCallback = null;
 
-    // document.getElementById("editForm").addEventListener("submit", saveEditProduct);
-    // document.getElementById("cancelEditBtn").addEventListener("click", () => {
-    //     document.getElementById("editDialog").close();
-    // });
-    // document;
+    window.confirmAction = function (callback) {
+        confirmCallback = callback;
+        dialog.showModal();
+    };
 
-    await getUsers();
-    await getProducts();
-    searchContacts();
-});
+    cancelBtn.addEventListener("click", () => {
+        dialog.close();
+        confirmCallback = null;
+    });
+
+    confirmBtn.addEventListener("click", async () => {
+        const callback = confirmCallback;
+        confirmCallback = null;
+        dialog.close();
+
+        if (callback) {
+            await callback();
+        }
+    });
+}
+
+function initDetailDialog() {
+    const dialog = document.getElementById("detailDialog");
+    const closeBtn = document.getElementById("closeDetail");
+    const messageElement = document.getElementById("detailMessage");
+
+
+    window.showDetail = function (message) {
+        messageElement.textContent = message;
+        dialog.showModal();
+    };
+
+    closeBtn.addEventListener("click", () => {
+        dialog.close();
+    });
+}
+
+function tableEventListeners() {
+    tbody.addEventListener("click", (event) => {
+        const markBtn = event.target.closest(".mark-btn");
+        const detailBtn = event.target.closest(".detail-btn");
+
+
+        if (markBtn) {
+            const markId = markBtn.dataset.id;
+            window.confirmAction(() => {
+                markAsHandled(markId);
+            });
+            return;
+        }
+        if (detailBtn) {
+            const id = detailBtn.dataset.id;
+            const contact = inputData.find(item => item.id == id);
+            window.showDetail(contact.message);
+        }
+
+    });
+}
+
+function markAsHandled(id) {
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', `${API_URL}/${CONTACTS_URL}/contacts-delete.php?id=` + id, true);
+    xhr.onreadystatechange = function () {
+        if (xhr.readyState === 4 && xhr.status === 200) {
+            searchContacts(); // Refresh the table after deletion
+        }
+    };
+    xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+    xhr.send();
+}

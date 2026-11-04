@@ -37,6 +37,7 @@
                     <th>User Name</th>
                     <th>Topic</th>
                     <th>Product Name</th>
+                    <th>Handled at</th>
                     <th style="width: 100px;">Actions</th>
                 </tr>
             </thead>
@@ -44,6 +45,33 @@
             </tbody>
         </table>
     </div>
+
+    <dialog id="confirmDialog">
+        <div class="dialog-content">
+            <h3>Mark task as handled?</h3>
+
+            <p>Are you sure you want to mark this task as handled?</p>
+
+            <div class="dialog-actions">
+                <button type="button" id="cancelConfirm">Cancel</button>
+
+                <button type="button" id="confirmAction" class="btn-confirm">Yes</button>
+            </div>
+        </div>
+    </dialog>
+
+    <dialog id="detailDialog">
+        <div class="dialog-content">
+            <h3>Message Details</h3>
+
+            <p>Here are the details of the selected message.</p>
+
+            <p id="detailMessage"></p>
+
+            <div class="dialog-actions">
+                <button type="button" id="closeDetail">Close</button>
+            </div>
+    </dialog>
 
 
 
