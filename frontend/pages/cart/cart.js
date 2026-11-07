@@ -1,11 +1,12 @@
-import { API_URL, CART_URL } from "../../shared/api.js";
-import { getProductsHelper } from "../../shared/helper.js";
+import { API_URL, CART_URL, ORDERS_URL } from "../../shared/api.js";
+import { getProductsHelper, getUserDataHelper } from "../../shared/helper.js";
 import { showMessage } from "../../shared/message_window.js";
 
 "use strict";
 
 let products = [];
 let cartItems = [];
+let userData = {}
 
 const table = document.getElementById("cart-table");
 const message = document.getElementById("no-data");
@@ -143,8 +144,31 @@ function removeCartItem(id) {
 }
 
 
-function checkout() {
-    console.log("hello", cartItems)
+async function checkout() {
+    event.preventDefault();
+
+    const user = await getUserDataHelper()
+    if (user == false) {
+        return;
+    }
+
+    const user_id = user.user.id;
+
+    for (const item of cartItems) {
+        const product_id = parseInt(item[0]);
+        const quantity = item[1];
+
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', `${API_URL}/${ORDERS_URL}/orders-create.php`, true);
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState === 4 && xhr.status === 200) {
+                console.debug("order added")
+            }
+        };
+        xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+        const params = `user_id=${encodeURIComponent(user_id)}&product_id=${encodeURIComponent(product_id)}&quantity=${encodeURIComponent(quantity)}`;
+        xhr.send(params);
+    }
 }
 
 function emptyCart() {

@@ -6,9 +6,11 @@ const emailInput = document.getElementById("email");
 const passwordInput = document.getElementById("password");
 
 loginForm.addEventListener('submit', function (event) {
+    console.log("event?")
     event.preventDefault();
-      if (!validateForm()) {
-    login();}
+    if (validateForm()) {
+        login();
+    }
 });
 
 function validateForm() {
@@ -33,6 +35,7 @@ function validateForm() {
 }
 
 function login() {
+    console.log("login?")
     const xhr = new XMLHttpRequest();
     xhr.open('POST', `${API_URL}/${LOGIN_URL}/login.php`, true);
     xhr.onreadystatechange = function () {
