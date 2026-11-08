@@ -44,6 +44,9 @@ $pages = [
 
 $page = $_GET['page'] ?? 'login';
 
+session_start();
+$userLevel = $_SESSION["user"]["user_level"] ?? 0;
+
 if (!array_key_exists($page, $pages)) {
     $page = 'login';
 }
@@ -73,11 +76,13 @@ $currentPage = $pages[$page];
         <?php if ($page !== 'login' && $page !== 'registration') : ?>
             <nav>
                 <a href="?page=products">Products</a>
-                <a href="?page=users">Users</a>
                 <a href="?page=cart">Cart</a>
-                <a href="?page=orders">Orders</a>
-                <a href="?page=contact-table">Contact Table</a>
                 <a href="?page=contact-form">Contact Us</a>
+                <?php if ($userLevel >= 2) : ?>
+                    <a href="?page=users">Users</a>
+                    <a href="?page=orders">Orders</a>
+                    <a href="?page=contact-table">Contact Table</a>
+                <?php endif; ?>
             </nav>
         <?php endif; ?>
     </header>

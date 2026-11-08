@@ -1,4 +1,5 @@
 import { API_URL, PRODUCTS_URL, CART_URL } from "../../shared/api.js";
+import { getUserDataHelper } from "../../shared/helper.js"
 
 "use strict";
 
@@ -22,15 +23,23 @@ function searchProducts() {
     xhr.send(params);
 }
 
-function showTable(inputData) {
+async function showTable(inputData) {
     const table = document.getElementById("products-table");
     const message = document.getElementById("no-data");
     const tbody = document.getElementById("table-body");
+    const user = await getUserDataHelper()
+    console.log("user:", user)
+    const userLevel = user.user.user_level
+
+
     if (inputData.length === 0) {
         table.style.display = "none";
         message.style.display = "block";
         return;
     }
+
+
+
     table.style.display = "table";
     message.style.display = "none";
     tbody.innerHTML = "";
@@ -42,12 +51,10 @@ function showTable(inputData) {
             <td>${line.description}</td>
             <td>${line.picpath}</td>
             <td>
-                <button class="edit-btn" data-id="${line.id}">
-                    Edit
-                </button>
-                <button class="delete-btn" data-id="${line.id}">
-                    Delete
-                </button>
+                ${userLevel == 2 ? `
+                    <button class="edit-btn" data-id="${line.id}">Edit</button>
+                    <button class="delete-btn" data-id="${line.id}">Delete</button>
+                ` : ""}
                 <button class="addtocart-btn" data-id="${line.id}">
                     Add to Cart
                 </button>
