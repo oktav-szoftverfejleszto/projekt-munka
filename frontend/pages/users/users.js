@@ -149,6 +149,7 @@ function saveEditUser(event) {
     const email = document.getElementById("editEmail").value;
     const name = document.getElementById("editName").value;
     const userLevel = document.getElementById("editUserLevel").value;
+    const password = document.getElementById("editUserPassword").value;
     const xhr = new XMLHttpRequest();
     xhr.open('POST', `${API_URL}/${USERS_URL}/users-update.php?id=` + id, true);
     xhr.onreadystatechange = function () {
@@ -157,7 +158,7 @@ function saveEditUser(event) {
         }
     };
     xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-    const params = `name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}&user_level=${encodeURIComponent(userLevel)}`;
+    const params = `name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}&user_level=${encodeURIComponent(userLevel)}&password=${encodeURIComponent(password)}`;
     xhr.send(params);
     dialog.close();
 }
@@ -175,6 +176,7 @@ function saveCreateUser(event) {
     const name = document.getElementById("createName").value;
     const email = document.getElementById("createEmail").value;
     const userLevel = document.getElementById("createUserLevel").value;
+    const password = document.getElementById("createUserPassword").value;
     // Here you would typically send the data to your server
     console.log(`Create user: ${name}, ${email}, ${userLevel}`);
     const xhr = new XMLHttpRequest();
@@ -187,6 +189,6 @@ function saveCreateUser(event) {
         }
     };
     xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-    const params = `name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}&user_level=${encodeURIComponent(userLevel)}`;
+    const params = `name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}&user_level=${encodeURIComponent(userLevel)}&password=${encodeURIComponent(password)}`;
     xhr.send(params);
 }
