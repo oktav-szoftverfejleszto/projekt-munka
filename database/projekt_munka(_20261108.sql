@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: Nov 07, 2026 at 03:56 PM
+-- Generation Time: Nov 08, 2026 at 04:54 PM
 -- Server version: 8.4.7
 -- PHP Version: 8.3.28
 
@@ -67,14 +67,15 @@ CREATE TABLE IF NOT EXISTS `orders` (
   `processed_at` timestamp NULL DEFAULT NULL,
   `processed_by` int NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=MyISAM AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=MyISAM AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `orders`
 --
 
 INSERT INTO `orders` (`id`, `product_id`, `quantity`, `user_id`, `date`, `processed`, `processed_at`, `processed_by`) VALUES
-(2, 3, 5, 1, '2026-11-05 18:11:44', 0, NULL, 0),
+(5, 3, 5, 1, '2026-11-08 16:12:29', 0, NULL, 0),
+(4, 1, 4, 1, '2026-11-08 16:12:29', 0, NULL, 0),
 (3, 1, 4, 1, '2026-11-05 18:11:44', 1, '2026-11-07 15:48:30', 1);
 
 -- --------------------------------------------------------
@@ -116,7 +117,7 @@ CREATE TABLE IF NOT EXISTS `users` (
   `deleted_at` timestamp NULL DEFAULT NULL,
   `name` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=MyISAM AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=MyISAM AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `users`
@@ -125,7 +126,10 @@ CREATE TABLE IF NOT EXISTS `users` (
 INSERT INTO `users` (`id`, `email`, `pw_show`, `pw_hash`, `user_level`, `deleted_at`, `name`) VALUES
 (1, 'a@b.c', 'alma', 'cf43e029efe6476e1f7f84691f89c876818610c2eaeaeb881103790a48745b82', 1, NULL, 'bela'),
 (2, 'b@b.c', 'bb', '3b64db95cb55c763391c707108489ae18b4112d783300de38e033b4c98c3deaf', 0, NULL, 'pisti'),
-(3, 'c@b.c', '', '', 2, NULL, 'aladar');
+(3, 'c@b.c', 'kuka', 'dd4963ab9570256e0e6aa657c07c8b6d0872ddb18792bcfb7e004ea2ddd492d2', 2, NULL, 'aladar'),
+(4, 'teszt.user@email.com', 'alma', 'cf43e029efe6476e1f7f84691f89c876818610c2eaeaeb881103790a48745b82', 1, NULL, 'Teszt User'),
+(5, 'teszt.admin@email.com', 'alma', 'cf43e029efe6476e1f7f84691f89c876818610c2eaeaeb881103790a48745b82', 2, NULL, 'Teszt Admin'),
+(6, 'aa@bb.cc', 'alma', 'cf43e029efe6476e1f7f84691f89c876818610c2eaeaeb881103790a48745b82', 0, '2026-11-08 16:36:15', 'aaa');
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
