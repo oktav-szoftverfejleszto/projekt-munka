@@ -1,6 +1,7 @@
 <?php
 
 require_once "../shared/database_connection.php";
+require_once "../shared/authorization.php";
 
 
 $id = $_GET["id"]; // sent in URL (query param)

@@ -1,8 +1,7 @@
 <?php
 
 require_once "../shared/database_connection.php";
-
-session_start();
+require_once "../shared/authorization.php";
 
 header("Content-Type: application/json");
 
@@ -22,11 +21,21 @@ $sql = "UPDATE orders SET processed_at = NOW(), processed_by = ?, processed = 1 
 $stmt = $conn->prepare($sql);
 $stmt->bind_param("ii", $user_id, $id);
 
+
 if ($stmt->execute()) {
-    echo json_encode([
-        "success" => true,
-        "affected" => $stmt->affected_rows
-    ]);
+    $affected_rows = $stmt->affected_rows;
+
+    if ($affected_rows == 0) {
+        echo json_encode([
+            "success" => false,
+            "error" => "Order is already processed"
+        ]);
+    } else {
+        echo json_encode([
+            "success" => true,
+            "affected" => $stmt->affected_rows
+        ]);
+    }
 } else {
     echo json_encode([
         "success" => false,

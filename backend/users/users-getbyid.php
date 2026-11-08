@@ -1,6 +1,7 @@
 <?php
 
 require_once "../shared/database_connection.php";
+require_once "../shared/authorization.php";
 
 $id = $_GET["id"];
 $sql = "select * from users where id = ?";

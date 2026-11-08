@@ -1,7 +1,7 @@
 <?php
 require_once "../shared/database_connection.php";
 
-session_start();
+
 
 header("Content-Type: application/json; charset=utf-8");
 

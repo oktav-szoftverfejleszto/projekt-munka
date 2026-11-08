@@ -1,6 +1,7 @@
 <?php
 
 require_once "../shared/database_connection.php";
+require_once "../shared/authorization.php";
 
 $name = $_POST["name"]; // sent in POST body
 $email = $_POST["email"]; // sent in POST body

@@ -1,5 +1,6 @@
 import { API_URL, ORDERS_URL } from "../../shared/api.js";
 import { getProductsHelper, getUsersHelper } from "../../shared/helper.js";
+import { showMessage } from "../../shared/message_window.js";
 
 export function init() {
     searchOrders();
@@ -178,16 +179,35 @@ function tableEventListeners() {
 }
 
 function deleteOrderItem(orderId) {
-    console.log("delete item:", orderId)
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', `${API_URL}/${ORDERS_URL}/orders-delete.php?id=` + orderId, true);
+    xhr.onreadystatechange = function () {
+        if (xhr.readyState === 4 && xhr.status === 200) {
+            const data = JSON.parse(xhr.responseText);
+            if (data.success == false) {
+                showMessage(data.error)
+            }
+            else {
+                searchOrders();
+            }
+        }
+    };
+    xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+    xhr.send();
 }
 
 function processOrderItem(orderId) {
-    console.log("process item:", orderId)
     const xhr = new XMLHttpRequest();
     xhr.open('POST', `${API_URL}/${ORDERS_URL}/orders-update.php?id=` + orderId, true);
     xhr.onreadystatechange = function () {
         if (xhr.readyState === 4 && xhr.status === 200) {
-            searchOrders();
+            const data = JSON.parse(xhr.responseText);
+            if (data.success == false) {
+                showMessage(data.error)
+            }
+            else {
+                searchOrders();
+            }
         }
     };
     xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');

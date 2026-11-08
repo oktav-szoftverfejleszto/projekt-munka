@@ -1,5 +1,5 @@
 <?php
-session_start();
+
 
 $product_id = $_POST['product_id'];
 
