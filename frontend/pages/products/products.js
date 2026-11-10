@@ -7,6 +7,36 @@ export function init() {
     searchProducts();
 }
 
+let data;
+let imgSource;
+const imgBasePath = "../../../assets/products/"
+
+
+document.addEventListener("DOMContentLoaded", () => {
+    const name = document.getElementById("name");
+    const description = document.getElementById("description");
+
+    name.addEventListener("input", searchProducts);
+    description.addEventListener("input", searchProducts);
+
+    document.getElementById("editForm").addEventListener("submit", saveEditProduct);
+    document.getElementById("createForm").addEventListener("submit", saveCreateProduct);
+    document.getElementById("cancelEditBtn").addEventListener("click", () => {
+        document.getElementById("editDialog").close();
+    });
+    document;
+
+    document.getElementById("cancelCreateBtn").addEventListener("click", () => {
+        document.getElementById("createDialog").close();
+    });
+    document.getElementById("createBtn").addEventListener("click", () => {
+        showCreateDialog();
+    });
+    init();
+    initTableEvents();
+    initDetailDialog();
+});
+
 function searchProducts() {
     const name = document.getElementById('name').value;
     const description = document.getElementById('description').value;
@@ -14,7 +44,7 @@ function searchProducts() {
     xhr.open('POST', `${API_URL}/${PRODUCTS_URL}/products-get.php`, true);
     xhr.onreadystatechange = function () {
         if (xhr.readyState === 4 && xhr.status === 200) {
-            const data = JSON.parse(xhr.responseText);
+            data = JSON.parse(xhr.responseText);
             showTable(data);
         }
     };
@@ -28,7 +58,6 @@ async function showTable(inputData) {
     const message = document.getElementById("no-data");
     const tbody = document.getElementById("table-body");
     const user = await getUserDataHelper()
-    console.log("user:", user)
     const userLevel = user.user.user_level
 
 
@@ -55,6 +84,9 @@ async function showTable(inputData) {
                     <button class="edit-btn" data-id="${line.id}">Edit</button>
                     <button class="delete-btn" data-id="${line.id}">Delete</button>
                 ` : ""}
+                <button class="detail-btn" data-id="${line.id}">
+                    Detail
+                </button>
                 <button class="addtocart-btn" data-id="${line.id}">
                     Add to Cart
                 </button>
@@ -65,62 +97,47 @@ async function showTable(inputData) {
 }
 
 
-document.addEventListener("DOMContentLoaded", () => {
-    const name = document.getElementById("name");
-    const description = document.getElementById("description");
-
-    name.addEventListener("input", searchProducts);
-    description.addEventListener("input", searchProducts);
-
-    document.getElementById("editForm").addEventListener("submit", saveEditProduct);
-    document.getElementById("createForm").addEventListener("submit", saveCreateProduct);
-    document.getElementById("cancelEditBtn").addEventListener("click", () => {
-        document.getElementById("editDialog").close();
-    });
-    document;
-
-    document.getElementById("cancelCreateBtn").addEventListener("click", () => {
-        document.getElementById("createDialog").close();
-    });
-    document.getElementById("createBtn").addEventListener("click", () => {
-        showCreateDialog();
-    });
-    searchProducts(); // load all products immediately
-    initTableEvents();
-});
 
 
 function initTableEvents() {
     const tbody = document.getElementById("table-body");
     tbody.addEventListener("click", function (event) {
         const target = event.target;
-        // Find the row that contains the clicked button
         const row = target.closest("tr");
         if (!row)
             return;
-        // Get the hidden ID from the row
         const id = Number(row.dataset.id);
-        if (target.classList.contains("delete-btn")) {
+        const deleteBtn = event.target.closest(".delete-btn");
+        const editBtn = event.target.closest(".edit-btn");
+        const addToCartBtn = event.target.closest(".addtocart-btn");
+        const detailBtn = event.target.closest(".detail-btn");
+
+
+        if (deleteBtn) {
             deleteProduct(id);
         }
-        if (target.classList.contains("edit-btn")) {
+        if (editBtn) {
             getProductById(id);
         }
-        if (target.classList.contains("addtocart-btn")) {
+        if (addToCartBtn) {
             addToCart(id);
+        }
+        if (detailBtn) {
+            const details = data.find(item => item.id == id);
+            imgSource = imgBasePath + details.picpath
+            document.getElementById("detailImage").src = imgSource;
+            window.showDetail(details.description);
         }
     });
 }
 
 
 function getProductById(id) {
-    console.log(`Edit product with ID: ${id}`);
     const xhr = new XMLHttpRequest();
     xhr.open('POST', `${API_URL}/${PRODUCTS_URL}/products-getbyid.php?id=` + id, true);
     xhr.onreadystatechange = function () {
         if (xhr.readyState === 4 && xhr.status === 200) {
             const data = JSON.parse(xhr.responseText);
-            console.log("edit data:", data);
             const dialog = document.getElementById("editDialog");
             dialog.dataset.id = id.toString();
             const editName = document.getElementById('editName');
@@ -138,7 +155,6 @@ function getProductById(id) {
 
 
 function deleteProduct(id) {
-    console.log(`Delete product with ID: ${id}`);
     const xhr = new XMLHttpRequest();
     xhr.open('POST', `${API_URL}/${PRODUCTS_URL}/products-delete.php?id=` + id, true);
     xhr.onreadystatechange = function () {
@@ -184,7 +200,7 @@ function saveCreateProduct(event) {
     const name = document.getElementById("createName").value;
     const description = document.getElementById("createDescription").value;
     const picpath = document.getElementById("createPicpath").value;
-    console.log(`Create product: ${name}, ${description}, ${picpath}`);
+
     const xhr = new XMLHttpRequest();
     xhr.open('POST', `${API_URL}/${PRODUCTS_URL}/products-create.php`, true);
     xhr.onreadystatechange = function () {
@@ -211,3 +227,20 @@ function addToCart(id) {
     const params = `product_id=${encodeURIComponent(id)}`;
     xhr.send(params);
 }
+
+function initDetailDialog() {
+    const dialog = document.getElementById("detailDialog");
+    const closeBtn = document.getElementById("closeDetail");
+    const messageElement = document.getElementById("detailMessage");
+
+
+    window.showDetail = function (message) {
+        messageElement.textContent = message;
+        dialog.showModal();
+    };
+
+    closeBtn.addEventListener("click", () => {
+        dialog.close();
+    });
+}
+

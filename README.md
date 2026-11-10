@@ -89,7 +89,6 @@
 Hátralévő feladatok
 
 - Feltölteni a webshopot tartalommal
-  - Kép megjelenítés pl egy "details" gombbal
 - Valami elfogadható dizájn adni neki
 - Error handling
 - Tesztek (ha kell a feladathoz?)
