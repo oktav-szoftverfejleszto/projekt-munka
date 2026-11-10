@@ -1,7 +1,8 @@
 <?php
 
-
 $product_id = $_POST['product_id'];
+
+session_start();
 
 if (!isset($_SESSION['cart'])) {
     $_SESSION['cart'] = [];
