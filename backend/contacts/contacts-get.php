@@ -8,7 +8,15 @@ $user_id = (int)($_POST["user_id"] ?? 0);
 $product_id = (int)($_POST["product_id"] ?? 0);
 $topic = $_POST["topic"] ?? "";
 
-$sql = "select * from contacts where (? = 0 OR user_id = ?) and (? = 0 OR product_id = ?) and topic like ? order by id asc";
+$sql = "SELECT contacts.*,users.name AS user_name,products.name AS product_name
+        FROM contacts
+        LEFT JOIN users ON contacts.user_id = users.id
+        LEFT JOIN products ON contacts.product_id = products.id
+        WHERE
+            (? = 0 OR contacts.user_id = ?)
+            AND (? = 0 OR contacts.product_id = ?)
+            AND contacts.topic LIKE ?
+        ORDER BY contacts.id ASC";
 
 $stmt = $conn->prepare($sql);
 $topic = "%" . $topic . "%"; //benne van

@@ -1,5 +1,4 @@
-import { API_URL, CONTACTS_URL, USERS_URL, PRODUCTS_URL } from "../../../shared/api.js";
-import { getProductsHelper } from "../../../shared/helper.js";
+import { API_URL, CONTACTS_URL } from "../../../shared/api.js";
 
 "use strict";
 
@@ -10,8 +9,6 @@ const table = document.getElementById("contacts-table");
 const message = document.getElementById("no-data");
 const tbody = document.getElementById("table-body");
 
-let users = [];
-let products = [];
 let inputData;
 
 export function init() {
@@ -28,8 +25,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     initDetailDialog();
     tableEventListeners();
 
-    await getUsers();
-    await getProducts();
     searchContacts();
 });
 
@@ -56,37 +51,20 @@ function showTable(data) {
         return;
     }
 
-    for (const item of inputData) {
-        item.user_name = "-";
-        item.product_name = "-";
-        for (const user of users) {
-            if (user.id === item.user_id) {
-                item.user_name = user.name;
-                break;
-            }
-        }
-        for (const product of products) {
-            if (product.id === item.product_id) {
-                item.product_name = product.name;
-                break;
-            }
-        }
-
-        if (item.handled_at === null || item.handled_at === "") {
-            item.handled_at = "-";
-        }
-    }
     table.style.display = "table";
     message.style.display = "none";
     tbody.innerHTML = "";
     for (const line of inputData) {
         const row = document.createElement("tr");
+        const userName = line.user_name ?? "-";
+        const productName = line.product_name ?? "-";
+        const handledAt = line.handled_at ?? "-";
         row.dataset.id = line.id;
         row.innerHTML = `
-        <td>${line.user_name}</td>
+        <td>${userName}</td>
         <td>${line.topic}</td>
-        <td>${line.product_name}</td>
-        <td>${line.handled_at}</td>
+        <td>${productName}</td>
+        <td>${handledAt}</td>
         <td>
             <button class="detail-btn" data-id="${line.id}">
                 Detail
@@ -97,27 +75,6 @@ function showTable(data) {
         </td>
         `;
         tbody.appendChild(row);
-    }
-}
-
-async function getUsers() {
-    const response = await fetch(`${API_URL}/${USERS_URL}/users-get.php`);
-    users = await response.json();
-    for (const user of users) {
-        const option = document.createElement('option');
-        option.value = user.id;
-        option.textContent = user.name;
-        userSelect.appendChild(option);
-    }
-}
-
-async function getProducts() {
-    products = await getProductsHelper();
-    for (const product of products) {
-        const option = document.createElement('option');
-        option.value = product.id;
-        option.textContent = product.name;
-        productSelect.appendChild(option);
     }
 }
 

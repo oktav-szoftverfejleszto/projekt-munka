@@ -1,5 +1,4 @@
 import { API_URL, ORDERS_URL } from "../../shared/api.js";
-import { getProductsHelper, getUsersHelper } from "../../shared/helper.js";
 import { showMessage } from "../../shared/message_window.js";
 
 export function init() {
@@ -17,8 +16,6 @@ const message = document.getElementById("no-data");
 const tbody = document.getElementById("table-body");
 
 
-let users = [];
-let products = [];
 let inputData;
 
 document.addEventListener("DOMContentLoaded", async () => {
@@ -30,8 +27,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     initConfirmDialog();
     tableEventListeners();
 
-    await getUsers();
-    await getProducts();
     searchOrders();
 });
 
@@ -59,40 +54,26 @@ function showTable(data) {
         return;
     }
 
-    for (const item of inputData) {
-        item.user_name = "-";
-        item.product_name = "-";
-        for (const user of users) {
-            if (user.id === item.user_id) {
-                item.user_name = user.name;
-                break;
-            }
-        }
-        for (const product of products) {
-            if (product.id === item.product_id) {
-                item.product_name = product.name;
-                break;
-            }
-        }
-
-        if (item.handled_at === null || item.handled_at === "") {
-            item.handled_at = "-";
-        }
-    }
     table.style.display = "table";
     message.style.display = "none";
     tbody.innerHTML = "";
     for (const line of inputData) {
         const row = document.createElement("tr");
+        const userName = line.user_name ?? "-";
+        const productName = line.product_name ?? "-";
+        const processedAt = line.processed_at ?? "-";
+        const processedBy = line.processed_by_name ?? "-";
+
+
         row.dataset.id = line.id;
         row.innerHTML = `
-        <td>${line.user_name}</td>
-        <td>${line.product_name}</td>
+        <td>${userName}</td>
+        <td>${productName}</td>
         <td>${line.quantity}</td>
         <td>${line.date}</td>
         <td>${line.processed}</td>
-        <td>${line.processed_at}</td>
-        <td>${line.processed_by}</td>
+        <td>${processedAt}</td>
+        <td>${processedBy}</td>
         <td>
             <button class="delete-btn" data-id="${line.id}">
                 Delete
@@ -103,27 +84,6 @@ function showTable(data) {
         </td>
         `;
         tbody.appendChild(row);
-    }
-}
-
-async function getUsers() {
-    users = await getUsersHelper();
-    console.log("users:", users)
-    for (const user of users) {
-        const option = document.createElement('option');
-        option.value = user.id;
-        option.textContent = user.name;
-        userSelect.appendChild(option);
-    }
-}
-
-async function getProducts() {
-    products = await getProductsHelper();
-    for (const product of products) {
-        const option = document.createElement('option');
-        option.value = product.id;
-        option.textContent = product.name;
-        productSelect.appendChild(option);
     }
 }
 
