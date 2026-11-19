@@ -8,7 +8,7 @@
     box-shadow:  4px 18px rgba(16, 46, 64, 0.15);
     box-sizing: border-box;
 }
-/*
+
 .navbar .logo {
     color: #ffffff;
     font-size: 21px;
@@ -21,8 +21,6 @@
     align-items: center;
     gap: 28px;
 }
-
-*/
 
 .navbar a {
     color: #dce9ed;
