@@ -44,10 +44,8 @@
 .footer-content {
     max-width: 1200px;
     margin: 0 auto;
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
-    gap: 50px;
-    padding-bottom: 35px;
+    display: flex;
+    align-items: center;
 }
 
 @media (max-width: 600px) {
