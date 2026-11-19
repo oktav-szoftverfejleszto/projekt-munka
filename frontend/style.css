@@ -1,3 +1,18 @@
+html, body {
+    margin: 0;
+    min-height: 100%;
+}
+
+.page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
 .navbar {
     display: flex;
     align-items: center;
@@ -5,7 +20,7 @@
     padding: 0 40px;
     height: 72px;
     background: linear-gradient(110deg,#102e40, #17475a);
-    box-shadow:  4px 18px rgba(16, 46, 64, 0.15);
+    box-shadow:  0 4px 18px rgba(16, 46, 64, 0.15);
     box-sizing: border-box;
 }
 

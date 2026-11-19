@@ -68,37 +68,41 @@ $currentPage = $pages[$page];
 
 <body>
 
-    <header class="navbar">
-        <div class="logo">
-            My Website
-        </div>
+      <div class="page">
 
-        <?php if ($page !== 'login' && $page !== 'registration') : ?>
-            <nav>
-                <a href="?page=products">Products</a>
-                <a href="?page=cart">Cart</a>
-                <a href="?page=contact-form">Contact Us</a>
-                <?php if ($userLevel >= 2) : ?>
-                    <a href="?page=users">Users</a>
-                    <a href="?page=orders">Orders</a>
-                    <a href="?page=contact-table">Contact Table</a>
-                <?php endif; ?>
-            </nav>
-        <?php endif; ?>
-    </header>
+        <header class="navbar">
+            <div class="logo">
+                My Website
+            </div>
 
-    <main>
-        <?php
-        readfile(__DIR__ . '/' . $currentPage['html']);
-        ?>
-    </main>
+            <?php if ($page !== 'login' && $page !== 'registration') : ?>
+                <nav>
+                    <a href="?page=products">Products</a>
+                    <a href="?page=cart">Cart</a>
+                    <a href="?page=contact-form">Contact Us</a>
+                    <?php if ($userLevel >= 2) : ?>
+                        <a href="?page=users">Users</a>
+                        <a href="?page=orders">Orders</a>
+                        <a href="?page=contact-table">Contact Table</a>
+                    <?php endif; ?>
+                </nav>
+            <?php endif; ?>
+        </header>
 
-    <div id="messageWindow" class="message-window"></div>
+        <main>
+            <?php
+            readfile(__DIR__ . '/' . $currentPage['html']);
+            ?>
+        </main>
 
-    <footer class="footer">
-        <span>© 2026 My Website</span>
-        <span>All rights reserved.</span>
-    </footer>
+        <div id="messageWindow" class="message-window"></div>
+
+        <footer class="footer">
+            <span>© 2026 My Website</span>
+            <span>All rights reserved.</span>
+        </footer>
+
+    </div>
 
     <script type="module" src="/frontend/shared/message_window.js"></script>
     <script type="module" src="<?= htmlspecialchars($currentPage['js']) ?>"></script>
