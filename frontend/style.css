@@ -2,12 +2,13 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 30px;
-    height: 68px;
-    background: linear-gradient(110deg, #123b5c, #087dcc);
-    box-shadow: 0 3px 12px rgba(8, 61, 100, 0.18);
+    padding: 0 40px;
+    height: 72px;
+    background: linear-gradient(110deg,#102e40, #17475a);
+    box-shadow:  4px 18px rgba(16, 46, 64, 0.15);
+    box-sizing: border-box;
 }
-
+/*
 .navbar .logo {
     color: #ffffff;
     font-size: 21px;
@@ -21,34 +22,43 @@
     gap: 28px;
 }
 
+*/
+
 .navbar a {
-    color: rgba(255, 255, 255, 0.9);
+    color: #dce9ed;
     text-decoration: none;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 500;
     transition: color 0.2s ease;
 }
 
 .navbar a:hover {
-    color: #b9e5ff;
+    color: #51dde0;
 }
 
 .footer {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    min-height: 45px;
+    background: linear-gradient(110deg, #102e40, #17475a);
+    color: #b9d4dd;
+    margin-top: 50px;
+    padding: 45px 40px 0;
+}
 
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 50px;
+    padding-bottom: 35px;
+}
 
-    padding: 0 25px;
-    box-sizing: border-box;
+@media (max-width: 600px) {
+    .site-footer {
+        padding: 35px 22px 0;
+    }
 
-    background: #edf4f9;
-    border-top: 1px solid #dce9f2;
-    color: #718399;
-    font-size: 13px;
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px 20px;
+    }
 }
