@@ -4,21 +4,46 @@
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    color: rgb(0, 0, 0);
-    background-color: rgb(174, 174, 72);
-    padding: 15px;
-    border-radius: 5px;
+    color: #12364a;
+    background-color: linear-gradient(135deg, #ffffff, #eaf5f8);
+    padding: 25px 35px;
+    border: 1px solid #c9e0e7;
+    border-radius: 14px;
     text-align: center;
-    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
+    font-size: 15px;
+    line-height: 1.6;
+    box-shadow: 0 12px 35px rgba(16, 46, 64, 0.22);
+
+    z-index: 9999;
 }
 
 #messageWindowCloseButton {
-    background-color: aqua;
-    font-family: 'Times New Roman', Times, serif;
-    font-size: 20px;
-    transition: all 1s ease;
+    background-color: linear-gradient(110deg, #087f91, #00a6a6);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 22px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 166, 166, 0.2);
+    transition: background 0.2s ease,
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
 }
 
 #messageWindowCloseButton:hover {
-    background-color: rgb(95, 95, 254);
+    background-color: linear-gradient(110deg, #066b7a, #008b91);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 166, 166, 0.3);
+}
+#messageWindowCloseButton:active {
+    transform: translateY(0);
+}
+
+#messageWindowCloseButton:focus-visible {
+    outline: 3px solid rgba(0, 166, 166, 0.3);
+    outline-offset: 3px;
 }
