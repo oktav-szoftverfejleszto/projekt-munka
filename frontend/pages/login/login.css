@@ -3,79 +3,102 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 30px 16px;
+    padding: 40px 16px;
     box-sizing: border-box;
+    background: linear-gradient(135deg, #eef6ff 0%, #f8fbff 50%, #e6f3ff 100%);
 }
 
 #doboz {
     width: 100%;
-    max-width: 400px;
-    padding: 40px;
-    background: #fff;
-    border-radius: 16px;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+    max-width: 420px;
+    padding: 42px 38px;
+    background: #ffffff;
+    border: 1px solid #e2edf7;
+    border-radius: 18px;
+    box-shadow: 0 12px 40px rgba(15, 54, 92, 0.10);
     box-sizing: border-box;
 }
 
 #doboz h2 {
-    margin: 0 0 10px;
-    color: #1e293b;
-    font-size: 28px;
+    margin: 0 0 12px;
+    color:#153451;
+    font-size: 29px;
+    font-weight: 700;
+    letter-spacing: -0.6px;    
     text-align: center;
 }
 
 .subtitle {
-    margin: 0 0 30px;
-    color: #64748b;
+    margin: 0 0 32px;
+    color: #718399;
     font-size: 14px;
+    line-height: 1.6;
     text-align: center;
 }
 
 #doboz form {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 17px;
 }
 
 #doboz input {
     width: 100%;
-    padding: 14px 16px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
+    padding: 15px 17px;
+    border: 1px solid #d5e1ed;
+    border-radius: 9px;
     box-sizing: border-box;
+    background: #f9fbfd;
+    color: #153451;
     font-size: 15px;
     outline: none;
-    transition: 0.2s;
+    transition: all 0.2s ease;
+}
+
+#doboz input::placeholder {
+    color: #9aaabc;
+}
+
+#doboz input:hover {
+    border-color: #9bbce0;
 }
 
 #doboz input:focus {
-    border-color: #2563eb;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    background: #ffffff;
+    border-color: #1683d8;
+    box-shadow: 0 0 0 3px rgba(22, 131, 216, 0.12);
 }
 
 #doboz button {
-    padding: 14px;
+    padding: 15px;
     margin-top: 5px;
     border: none;
-    border-radius: 8px;
-    background: #2563eb;
-    color: white;
+    border-radius: 9px;
+    background: #087dcc;
+    color: #ffffff;
     font-size: 16px;
-    font-weight: bold;
+    font-weight: 700;
     cursor: pointer;
-    transition: background 0.2s;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(8, 125, 204, 0.20);
 }
 
 #doboz button:hover {
-    background: #1d4ed8;
+    background: #0668ae;
+    box-shadow: 0 6px 16px rgba(8, 125, 204, 0.28);
+    transform: translateY(-1px);
+}
+
+#doboz button:active {
+    transform: translateY(0);
 }
 
 .separator {
     display: flex;
     align-items: center;
     gap: 15px;
-    margin: 25px 0;
-    color: #94a3b8;
+    margin: 28px 0;
+    color: #9aabba;
     font-size: 12px;
 }
 
@@ -84,28 +107,48 @@
     content: "";
     flex: 1;
     height: 1px;
-    background: #e2e8f0;
+    background: #e4edf5;
 }
 
 .register-text {
     margin: 0;
-    color: #64748b;
+    color: #718399;
     font-size: 14px;
     text-align: center;
+    line-height: 1.6;
 }
 
 .register-text a {
-    color: #2563eb;
-    font-weight: bold;
+    color: #087dcc;
+     font-weight: 700;
     text-decoration: none;
+    transition: color 0.2s ease;
 }
 
 .register-text a:hover {
+   color: #064f85;
     text-decoration: underline;
 }
 
+#doboz input:focus-visible,
+#doboz button:focus-visible,
+.register-text a:focus-visible {
+    outline: 3px solid rgba(8, 125, 204, 0.3);
+    outline-offset: 3px;
+}
+
+
 @media (max-width: 480px) {
+   .login-container {
+        padding: 24px 16px;
+    }
+
     #doboz {
-        padding: 28px 22px;
+        padding: 32px 24px;
+        border-radius: 14px;
+    }
+
+    #doboz h2 {
+        font-size: 25px;
     }
 }
