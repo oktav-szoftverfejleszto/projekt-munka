@@ -39,7 +39,6 @@
     color: #b9d4dd;
     margin-top: 25px;
     padding: 10px 40px 10px;
-    justify-content: space-between;
 }
 
 .footer-content {
@@ -47,6 +46,7 @@
     margin: 0 auto;
     display: flex;
     align-items: center;
+    justify-content: space-between;
     padding-bottom: 35px;
 }
 
