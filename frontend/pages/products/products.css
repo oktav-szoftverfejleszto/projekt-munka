@@ -51,6 +51,39 @@ tbody tr:last-child td {
     border-bottom: none;
 }
 
+/* TABLE BUTTONS */
+table button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 7px;
+    background: linear-gradient(110deg, #087f91, #00a6a6);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(0, 166, 166, 0.18);
+    transition: all 0.2s ease;
+}
+
+/* BUTTON HOVER */
+table button:hover {
+    background: linear-gradient(110deg, #066b7a, #008b91);
+    box-shadow: 0 5px 12px rgba(0, 166, 166, 0.28);
+    transform: translateY(-2px);
+}
+
+/* BUTTON CLICK */
+table button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 5px rgba(0, 166, 166, 0.2);
+}
+
+/* BUTTON FOCUS */
+table button:focus-visible {
+    outline: 3px solid rgba(0, 166, 166, 0.25);
+    outline-offset: 3px;
+}
+
 /* MOBILE RESPONSIVENESS */
 @media (max-width: 650px) {
     table {
