@@ -29,11 +29,18 @@ th {
 /*table header*/
 
 th {
-    background: linear-gradient(110deg, #102e40, #17475a);
+    padding: 14px 16px;
+    background: #17475a;
     color: #ffffff;
     font-weight: 700;
-    font-size: 20px;
+    font-size: 18px;
     text-transform: uppercase;
+    border-right: 1px solid #3b6878;
+    border-bottom: 3px solid #00a6a6;
+}
+/* LAST HEADER CELL */
+th:last-child {
+    border-right: none;
 }
 
 /* ALTERNATING ROW COLORS */
