@@ -4,7 +4,7 @@
 
 body {
     margin: 0;
-    /* padding: 40px 20px; */
+    padding: 40px 20px; 
     font-family: Arial, Helvetica, sans-serif;
     background: linear-gradient(135deg, #eaf5f8 0%, #f5fafb 50%, #e3f1f4 100%);
     color: #12364a;
