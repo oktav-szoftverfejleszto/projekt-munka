@@ -3,6 +3,28 @@ div {
     margin: 10px;
 }
 
+/* PAGE TITLE */
+h1 {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #12364a;
+    text-align: center;
+    letter-spacing: -0.7px;
+    margin: 35px 0 30px;
+}
+
+/* LINE UNDER TITLE */
+h1::after {
+    content: "";
+    display: block;
+    width: 55px;
+    height: 4px;
+    margin: 12px auto 0;
+    background: #00a6a6;
+    border-radius: 4px;
+}
+
 table {
     width: 100%;
     max-width: 1200px;
