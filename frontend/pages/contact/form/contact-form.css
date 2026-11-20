@@ -1,4 +1,3 @@
-/* General page styling */
 * {
     box-sizing: border-box;
 }
@@ -7,36 +6,48 @@ body {
     margin: 0;
     /* padding: 40px 20px; */
     font-family: Arial, Helvetica, sans-serif;
-    background-color: #f4f6f9;
-    color: #333;
+    background: linear-gradient(135deg, #eaf5f8 0%, #f5fafb 50%, #e3f1f4 100%);
+    color: #12364a;
 }
 
-/* Contact form container */
 #contactForm {
+    width: 100%;
     max-width: 600px;
-    margin: 30px auto;
-    padding: 35px;
-    background-color: #ffffff;
-    border-radius: 12px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    margin: 45px auto;
+    padding: 40px;
+    background: #ffffff;
+    border: 1px solid #dcebef;
+    border-radius: 16px;
+    box-shadow: 0 12px 35px rgba(16, 46, 64, 0.10);
 }
 
-/* Page heading */
 h1 {
     text-align: center;
-    margin-bottom: 30px;
-    color: #222;
-    font-size: 32px;
+    margin: 0 0 32px;
+    color: #12364a;
+    font-size: 30px;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.6px;
 }
 
-/* Labels */
+h1::after {
+    content: "";
+    display: block;
+    width: 55px;
+    height: 3px;
+    margin: 14px auto 0;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #087f91, #51dde0);
+}
+
 label {
     display: block;
-    margin-bottom: 8px;
-    margin-top: 20px;
+    margin-bottom: 9px;
+    margin-top: 22px;
     font-weight: 600;
     font-size: 14px;
-    color: #444;
+    color: #315365;
 }
 
 /* Inputs, dropdowns and textarea */
@@ -45,14 +56,28 @@ select,
 textarea {
     display: block;
     width: 100%;
-    padding: 12px 14px;
-    border: 1px solid #d5d9df;
-    border-radius: 7px;
+    padding: 13px 15px;
+    border: 1px solid #d2e2e8;
+    border-radius: 8px;
     font-size: 15px;
     font-family: inherit;
-    background-color: #fff;
-    color: #333;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    background-color: #f8fbfc;
+    color: #12364a;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease,
+                background-color 0.2s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #9aafba;
+}
+
+/* HOVER EFFECT */
+input:hover,
+select:hover,
+textarea:hover {
+    border-color: #9bbfc8;
 }
 
 /* Focus effect */
@@ -60,19 +85,22 @@ input:focus,
 select:focus,
 textarea:focus {
     outline: none;
-    border-color: #3978d4;
-    box-shadow: 0 0 0 3px rgba(57, 120, 212, 0.12);
+    background: #ffffff;
+    border-color: #00a6a6;
+    box-shadow: 0 0 0 3px rgba(0, 166, 166, 0.12);
 }
 
 /* Message field */
 textarea {
     min-height: 150px;
     resize: vertical;
+    line-height: 1.6;
 }
 
 /* Disabled product dropdown */
 select:disabled {
-    background-color: #f1f1f1;
+    background-color: #edf3f5;
+    color: #91a6af;
     cursor: not-allowed;
 }
 
@@ -80,37 +108,53 @@ select:disabled {
 button[type="submit"] {
     display: block;
     width: 100%;
-    margin-top: 30px;
-    padding: 14px;
+    margin-top: 32px;
+    padding: 15px;
     border: none;
-    border-radius: 7px;
-    background-color: #2868c7;
-    color: white;
+    border-radius: 9px;
+    background-color: linear-gradient(110deg, #087f91, #00a6a6);
+    color: #ffffff;
     font-size: 16px;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
-    transition: background-color 0.2s, transform 0.1s;
+    box-shadow: 0 4px 12px rgba(0, 166, 166, 0.20);
+    transition: background 0.2s ease,
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
 }
 
 button[type="submit"]:hover {
-    background-color: #1e53a3;
+    background: linear-gradient(110deg, #066b7a, #008b91);
+    box-shadow: 0 6px 16px rgba(0, 166, 166, 0.28);
+    transform: translateY(-2px);
 }
 
 button[type="submit"]:active {
-    transform: scale(0.99);
+    transform: translateY(0);
+}
+
+/* KEYBOARD ACCESSIBILITY */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button[type="submit"]:focus-visible {
+    outline: 3px solid rgba(0, 166, 166, 0.25);
+    outline-offset: 3px;
 }
 
 /* Mobile responsiveness */
 @media (max-width: 600px) {
     body {
-        padding: 20px 12px;
+        padding: 12px;
     }
 
     #contactForm {
-        padding: 25px 20px;
+        margin: 20px auto;
+        padding: 28px 22px;
+        border-radius: 13px;
     }
 
     h1 {
-        font-size: 26px;
+        font-size: 25px;
     }
 }
