@@ -29,9 +29,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("cancelCreateBtn").addEventListener("click", () => {
         document.getElementById("createDialog").close();
     });
-    document.getElementById("createBtn").addEventListener("click", () => {
-        showCreateDialog();
-    });
+
     init();
     initTableEvents();
     initDetailDialog();
@@ -67,7 +65,17 @@ async function showTable(inputData) {
         return;
     }
 
+    if (userLevel == 2) {
+        document.getElementById("admin-buttons").innerHTML = `
+            <button class="create-btn" id="createBtn">
+                Create Product
+            </button>
+        `;
 
+        document.getElementById("createBtn").addEventListener("click", () => {
+            showCreateDialog();
+        });
+    }
 
     table.style.display = "table";
     message.style.display = "none";
@@ -95,8 +103,6 @@ async function showTable(inputData) {
         tbody.appendChild(row);
     }
 }
-
-
 
 
 function initTableEvents() {
@@ -215,6 +221,7 @@ function saveCreateProduct(event) {
     xhr.send(params);
 }
 
+
 function addToCart(id) {
     const xhr = new XMLHttpRequest();
     xhr.open('POST', `${API_URL}/${CART_URL}/cart-add.php`, true);
@@ -228,11 +235,11 @@ function addToCart(id) {
     xhr.send(params);
 }
 
+
 function initDetailDialog() {
     const dialog = document.getElementById("detailDialog");
     const closeBtn = document.getElementById("closeDetail");
     const messageElement = document.getElementById("detailMessage");
-
 
     window.showDetail = function (message) {
         messageElement.textContent = message;
