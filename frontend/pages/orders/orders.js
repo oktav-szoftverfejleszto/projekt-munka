@@ -1,5 +1,6 @@
 import { API_URL, ORDERS_URL } from "../../shared/api.js";
 import { showMessage } from "../../shared/message_window.js";
+import { getUsersHelper, getProductsHelper } from "../../shared/helper.js";
 
 export function init() {
     searchOrders();
@@ -8,7 +9,7 @@ export function init() {
 
 "use strict";
 
-const statusSelect = document.getElementById('order_status');
+const statusSelect = document.getElementById('status');
 const userSelect = document.getElementById('user');
 const productSelect = document.getElementById('product');
 const table = document.getElementById("orders-table");
@@ -17,27 +18,29 @@ const tbody = document.getElementById("table-body");
 
 
 let inputData;
+let users;
+let products;
 
 document.addEventListener("DOMContentLoaded", async () => {
 
     userSelect.addEventListener("change", searchOrders);
     productSelect.addEventListener("change", searchOrders);
-    statusSelect.addEventListener("input", searchOrders);
+    statusSelect.addEventListener("change", searchOrders);
 
     initConfirmDialog();
     tableEventListeners();
 
     searchOrders();
+    await loadProducts();
+    await loadUsers();
 });
 
 function searchOrders() {
-
     const xhr = new XMLHttpRequest();
     xhr.open('POST', `${API_URL}/${ORDERS_URL}/orders-get.php`, true);
     xhr.onreadystatechange = function () {
         if (xhr.readyState === 4 && xhr.status === 200) {
             const data = JSON.parse(xhr.responseText);
-            console.log("data:", data)
             showTable(data);
         }
     };
@@ -64,6 +67,14 @@ function showTable(data) {
         const processedAt = line.processed_at ?? "-";
         const processedBy = line.processed_by_name ?? "-";
 
+        let processed = '';
+        if (line.processed === 1) {
+            processed = 'Processed';
+        }
+        else {
+            processed = 'Available';
+        }
+
 
         row.dataset.id = line.id;
         row.innerHTML = `
@@ -71,7 +82,7 @@ function showTable(data) {
         <td>${productName}</td>
         <td>${line.quantity}</td>
         <td>${line.date}</td>
-        <td>${line.processed}</td>
+        <td>${processed}</td>
         <td>${processedAt}</td>
         <td>${processedBy}</td>
         <td>
@@ -86,6 +97,30 @@ function showTable(data) {
         tbody.appendChild(row);
     }
 }
+
+async function loadProducts() {
+    products = await getProductsHelper();
+    const productSelect = document.getElementById("product");
+    productSelect.innerHTML = '<option value="">-- Select a product --</option>';
+    products.forEach(product => {
+        const option = document.createElement("option");
+        option.value = product.id;
+        option.textContent = product.name;
+        productSelect.appendChild(option);
+    });
+}
+async function loadUsers() {
+    users = await getUsersHelper();
+    const userSelect = document.getElementById("user");
+    userSelect.innerHTML = '<option value="">-- Select a user --</option>';
+    users.forEach(user => {
+        const option = document.createElement("option");
+        option.value = user.id;
+        option.textContent = user.name;
+        userSelect.appendChild(option);
+    });
+}
+
 
 function initConfirmDialog() {
     const dialog = document.getElementById("confirmDialog");
