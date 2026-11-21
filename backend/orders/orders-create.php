@@ -1,7 +1,6 @@
 <?php
 
 require_once "../shared/database_connection.php";
-require_once "../shared/authorization.php";
 
 $user_id = $_POST["user_id"] ?? 0;
 $product_id = $_POST["product_id"] ?? 0;

@@ -1,12 +1,12 @@
 import { API_URL, CART_URL, ORDERS_URL } from "../../shared/api.js";
 import { getProductsHelper, getUserDataHelper } from "../../shared/helper.js";
 import { showMessage } from "../../shared/message_window.js";
+import { showToast } from "../../shared/toast_message.js";
 
 "use strict";
 
 let products = [];
 let cartItems = [];
-let userData = {}
 
 const table = document.getElementById("cart-table");
 const message = document.getElementById("no-data");
@@ -31,7 +31,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
     document.getElementById("emptyBtn").addEventListener("click", () => {
         confirmAction(() => {
-            emptyCart();
+            emptyCart("Cart is cleared");
         }, "Are you sure you want to empty the cart?");
     });
 });
@@ -135,6 +135,7 @@ function removeCartItem(id) {
     xhr.onreadystatechange = function () {
         if (xhr.readyState === 4 && xhr.status === 200) {
             console.log(`1 pc of product with ID: ${id} removed from cart`);
+            showToast("1 product removed from cart", "info")
             getCartItems();
         }
     };
@@ -162,7 +163,7 @@ async function checkout() {
         xhr.open('POST', `${API_URL}/${ORDERS_URL}/orders-create.php`, true);
         xhr.onreadystatechange = function () {
             if (xhr.readyState === 4 && xhr.status === 200) {
-                console.debug("order added")
+                emptyCart("Order sent!");
             }
         };
         xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
@@ -171,13 +172,13 @@ async function checkout() {
     }
 }
 
-function emptyCart() {
+function emptyCart(emptyText) {
     const xhr = new XMLHttpRequest();
     xhr.open('GET', `${API_URL}/${CART_URL}/cart-delete.php`, true);
     xhr.onreadystatechange = function () {
         if (xhr.readyState === 4 && xhr.status === 200) {
             getCartItems();
-            showMessage("Cart is cleared");
+            showMessage(emptyText);
         }
     };
     xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
