@@ -10,7 +10,7 @@ $name = $_POST['name'] ?? '';
 $user_level = $_POST['user_level'] ?? 0;
 
 
-$sql = "select * from users where email like ? and name like ? and (? = 0 OR user_level = ?) and deleted_at is null order by id asc";
+$sql = "select id, name, email from users where email like ? and name like ? and (? = 0 OR user_level = ?) and deleted_at is null order by id asc";
 
 $stmt = $conn->prepare($sql);
 $email = "%" . $email . "%"; //benne van
