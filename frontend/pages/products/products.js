@@ -1,5 +1,6 @@
 import { API_URL, PRODUCTS_URL, CART_URL } from "../../shared/api.js";
 import { getUserDataHelper } from "../../shared/helper.js"
+import { showToast } from "../../shared/toast_message.js";
 
 "use strict";
 
@@ -228,6 +229,7 @@ function addToCart(id) {
     xhr.onreadystatechange = function () {
         if (xhr.readyState === 4 && xhr.status === 200) {
             console.log(`Product with ID: ${id} added to cart`);
+            showToast("Product added to cart", "success")
         }
     };
     xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');

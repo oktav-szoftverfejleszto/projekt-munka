@@ -1,6 +1,7 @@
 import { API_URL, CART_URL, ORDERS_URL } from "../../shared/api.js";
 import { getProductsHelper, getUserDataHelper } from "../../shared/helper.js";
 import { showMessage } from "../../shared/message_window.js";
+import { showToast } from "../../shared/toast_message.js";
 
 "use strict";
 
@@ -134,6 +135,7 @@ function removeCartItem(id) {
     xhr.onreadystatechange = function () {
         if (xhr.readyState === 4 && xhr.status === 200) {
             console.log(`1 pc of product with ID: ${id} removed from cart`);
+            showToast("1 product removed from cart", "info")
             getCartItems();
         }
     };
