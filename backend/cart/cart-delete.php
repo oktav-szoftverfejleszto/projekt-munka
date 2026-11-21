@@ -1,7 +1,6 @@
 <?php
 
 session_start();
-require_once "../shared/authorization.php";
 
 unset($_SESSION['cart']);
 
