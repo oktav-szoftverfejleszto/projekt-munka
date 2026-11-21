@@ -1,15 +1,19 @@
 import { API_URL, CONTACTS_URL } from "../../../shared/api.js";
+import { getUsersHelper, getProductsHelper } from "../../../shared/helper.js";
 
 "use strict";
 
 const topic = document.getElementById('topic');
 const userSelect = document.getElementById('user');
 const productSelect = document.getElementById('product');
+const topicSelect = document.getElementById('topic');
 const table = document.getElementById("contacts-table");
 const message = document.getElementById("no-data");
 const tbody = document.getElementById("table-body");
 
 let inputData;
+let users;
+let products;
 
 export function init() {
     searchContacts();
@@ -19,13 +23,15 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     userSelect.addEventListener("change", searchContacts);
     productSelect.addEventListener("change", searchContacts);
-    topic.addEventListener("input", searchContacts);
+    topicSelect.addEventListener("change", searchContacts);
 
     initConfirmDialog();
     initDetailDialog();
     tableEventListeners();
 
     searchContacts();
+    await loadProducts();
+    await loadUsers();
 });
 
 function searchContacts() {
@@ -39,7 +45,7 @@ function searchContacts() {
         }
     };
     xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-    const params = `user_id=${encodeURIComponent(userSelect.value)}&product_id=${encodeURIComponent(productSelect.value)}&topic=${encodeURIComponent(topic.value)}`;
+    const params = `user_id=${encodeURIComponent(userSelect.value)}&product_id=${encodeURIComponent(productSelect.value)}&topic=${encodeURIComponent(topicSelect.value)}`;
     xhr.send(params);
 }
 
@@ -76,6 +82,32 @@ function showTable(data) {
         `;
         tbody.appendChild(row);
     }
+}
+
+
+async function loadProducts() {
+    products = await getProductsHelper();
+    console.log("products:", products)
+    const productSelect = document.getElementById("product");
+    productSelect.innerHTML = '<option value="">-- Select a product --</option>';
+    products.forEach(product => {
+        const option = document.createElement("option");
+        option.value = product.id;
+        option.textContent = product.name;
+        productSelect.appendChild(option);
+    });
+}
+async function loadUsers() {
+    users = await getUsersHelper();
+    console.log("users:", users)
+    const userSelect = document.getElementById("user");
+    userSelect.innerHTML = '<option value="">-- Select a user --</option>';
+    users.forEach(user => {
+        const option = document.createElement("option");
+        option.value = user.id;
+        option.textContent = user.name;
+        userSelect.appendChild(option);
+    });
 }
 
 function initConfirmDialog() {
