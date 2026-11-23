@@ -69,6 +69,21 @@ tbody tr:hover {
     }
 }
 
+#cart-list button,
+#confirmDialog button {
+    padding: 6px 12px;
+    margin: 3px;
+    border: none;
+    border-radius: 6px;
+    background: #087f91;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(16, 46, 64, 0.12);
+    transition: all 0.2s ease;
+}
+
 button:hover {
     background: #066b7a;
     box-shadow: 0 4px 8px rgba(16, 46, 64, 0.18);
