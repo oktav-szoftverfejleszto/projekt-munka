@@ -3,7 +3,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 200px 20px;
+    padding: 20px 20px;
     box-sizing: border-box;
     background:
         radial-gradient(circle at 10% 20%, rgba(0, 190, 190, 0.10), transparent 35%),
