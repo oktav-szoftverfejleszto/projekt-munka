@@ -60,18 +60,23 @@ function showTable(data) {
 
     for (const item of cartItems) {
         let productName = "";
+        let price = 0;
+        const quantity = item[1];
         for (const product of products) {
             if (product.id === parseInt(item[0])) {
                 productName = product.name;
+                price = product.price
                 break;
             }
         }
+        const totalPrice = price * quantity;
 
         const row = document.createElement("tr");
         row.dataset.id = item[0];
         row.innerHTML = `
         <td>${productName}</td>
-        <td>${item[1]}</td>
+        <td>${quantity}</td>
+        <td>${totalPrice} HUF</td>
         <td>
             <button class="remove-btn" data-id="${item[0]}">
                 Remove
@@ -155,9 +160,20 @@ async function checkout() {
 
     const user_id = user.user.id;
 
+    console.log("cartItems:", cartItems)
+
     for (const item of cartItems) {
         const product_id = parseInt(item[0]);
         const quantity = item[1];
+
+        let totalPrice = 0;
+
+        for (const product of products) {
+            if (product.id === product_id) {
+                totalPrice = product.price * quantity;
+                break;
+            }
+        }
 
         const xhr = new XMLHttpRequest();
         xhr.open('POST', `${API_URL}/${ORDERS_URL}/orders-create.php`, true);
@@ -167,7 +183,7 @@ async function checkout() {
             }
         };
         xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-        const params = `user_id=${encodeURIComponent(user_id)}&product_id=${encodeURIComponent(product_id)}&quantity=${encodeURIComponent(quantity)}`;
+        const params = `user_id=${encodeURIComponent(user_id)}&product_id=${encodeURIComponent(product_id)}&quantity=${encodeURIComponent(quantity)}&total_price=${encodeURIComponent(totalPrice)}`;
         xhr.send(params);
     }
 }
