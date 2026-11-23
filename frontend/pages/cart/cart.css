@@ -1,7 +1,3 @@
-div {
-    border: 1px solid #000000;
-}
-
 table {
     width: 100%;
     max-width: 900px;
@@ -69,8 +65,56 @@ tbody tr:hover {
     }
 }
 
-#cart-list button,
-#confirmDialog button {
+/* CART ACTIONS CONTAINER */
+.cart-actions {
+    max-width: 900px;
+    margin: 20px auto 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+/* EMPTY CART BUTTON */
+.emptycart-btn {
+    padding: 9px 18px;
+    border: 1px solid #087f91;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #087f91;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.emptycart-btn:hover {
+    background: #eaf5f8;
+    transform: translateY(-2px);
+}
+
+/* CHECKOUT BUTTON */
+.checkout-btn {
+    padding: 11px 28px;
+    border: none;
+    border-radius: 8px;
+    background: #087f91;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(16, 46, 64, 0.15);
+    transition: all 0.2s ease;
+}
+
+.checkout-btn:hover {
+    background: #066b7a;
+    box-shadow: 0 6px 14px rgba(16, 46, 64, 0.2);
+    transform: translateY(-2px);
+}
+
+/* REMOVE BUTTON */
+.remove-btn {
     padding: 6px 12px;
     margin: 3px;
     border: none;
@@ -80,21 +124,24 @@ tbody tr:hover {
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
-    box-shadow: 0 2px 5px rgba(16, 46, 64, 0.12);
     transition: all 0.2s ease;
 }
 
-button:hover {
+.remove-btn:hover {
     background: #066b7a;
-    box-shadow: 0 4px 8px rgba(16, 46, 64, 0.18);
     transform: translateY(-1px);
 }
 
-button:active {
-    transform: translateY(0);
-}
 
-button:focus-visible {
-    outline: 2px solid rgba(0, 166, 166, 0.3);
-    outline-offset: 2px;
+/* MOBILE */
+@media (max-width: 650px) {
+    .cart-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+         gap: 10px;
+    }
+
+    .cart-actions button {
+        width: 100%;
+    }
 }
