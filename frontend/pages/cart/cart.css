@@ -1,3 +1,26 @@
+/* PAGE TITLE */
+h1 {
+    width: fit-content;
+    margin: 35px auto 30px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #12364a;
+    text-align: center;
+    letter-spacing: -0.7px;
+}
+
+/* DECORATIVE LINE */
+h1::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 4px;
+    margin: 12px auto 0;
+    background: #00a6a6;
+    border-radius: 4px;
+}
+
 table {
     width: 100%;
     max-width: 900px;
