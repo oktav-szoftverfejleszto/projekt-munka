@@ -52,7 +52,7 @@ main {
 .footer {
     background: linear-gradient(110deg, #102e40, #17475a);
     color: #b9d4dd;
-    padding: 10px 40px 0;
+    padding: 10px 40px 10px;
     display: flex;
     align-items: center;
     justify-content: space-between;
