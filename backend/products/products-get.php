@@ -9,7 +9,7 @@ $name = $_POST['name'] ?? '';  // ha a POST tömbben nincs name mező akkor legy
 $description = $_POST['description'] ?? '';  // ha a POST tömbben nincs description mező akkor legyen üres string a $description változó értéke
 
 
-$sql = "select * from products where name like ? and description like ? order by id asc";
+$sql = "select * from products where name like ? and short_description like ? order by id asc";
 
 $stmt = $conn->prepare($sql);
 $name = "%" . $name . "%"; //benne van

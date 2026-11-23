@@ -1,5 +1,6 @@
 import { API_URL, PRODUCTS_URL, CART_URL } from "../../shared/api.js";
 import { getUserDataHelper } from "../../shared/helper.js"
+import { showMessage } from "../../shared/message_window.js";
 import { showToast } from "../../shared/toast_message.js";
 
 "use strict";
@@ -86,8 +87,8 @@ async function showTable(inputData) {
         row.dataset.id = line.id;
         row.innerHTML = `
             <td>${line.name}</td>
-            <td>${line.description}</td>
-            <td>${line.picpath}</td>
+            <td>${line.short_description}</td>
+            <td>${line.price} HUF</td>
             <td>
                 ${userLevel == 2 ? `
                     <button class="edit-btn" data-id="${line.id}">Edit</button>
@@ -133,7 +134,7 @@ function initTableEvents() {
             const details = data.find(item => item.id == id);
             imgSource = imgBasePath + details.picpath
             document.getElementById("detailImage").src = imgSource;
-            window.showDetail(details.description);
+            window.showDetail(details.name, details.long_description);
         }
     });
 }
@@ -148,10 +149,14 @@ function getProductById(id) {
             const dialog = document.getElementById("editDialog");
             dialog.dataset.id = id.toString();
             const editName = document.getElementById('editName');
-            const editDescription = document.getElementById('editDescription');
+            const editPrice = document.getElementById('editPrice');
+            const editShortDescription = document.getElementById('editShortDescription');
+            const editLongDescription = document.getElementById('editLongDescription');
             const editPicpath = document.getElementById('editPicpath');
             editName.value = data.name;
-            editDescription.value = data.description;
+            editPrice.value = data.price;
+            editShortDescription.value = data.short_description;
+            editLongDescription.value = data.long_description;
             editPicpath.value = data.picpath;
             dialog.showModal();
         }
@@ -179,8 +184,17 @@ function saveEditProduct(event) {
     const dialog = document.getElementById("editDialog");
     const id = Number(dialog.dataset.id);
     const name = document.getElementById("editName").value;
-    const description = document.getElementById("editDescription").value;
+    const price = document.getElementById("editPrice").value;
+    const short_description = document.getElementById("editShortDescription").value;
+    const long_description = document.getElementById("editLongDescription").value;
     const picpath = document.getElementById("editPicpath").value;
+
+    if (price < 0) {
+        showMessage("Set correct price!");
+        dialog.close();
+        return;
+    }
+
     const xhr = new XMLHttpRequest();
     xhr.open('POST', `${API_URL}/${PRODUCTS_URL}/products-update.php?id=` + id, true);
     xhr.onreadystatechange = function () {
@@ -189,7 +203,7 @@ function saveEditProduct(event) {
         }
     };
     xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-    const params = `name=${encodeURIComponent(name)}&description=${encodeURIComponent(description)}&picpath=${encodeURIComponent(picpath)}`;
+    const params = `name=${encodeURIComponent(name)}&price=${encodeURIComponent(price)}&short_description=${encodeURIComponent(short_description)}&long_description=${encodeURIComponent(long_description)}&picpath=${encodeURIComponent(picpath)}`;
     xhr.send(params);
     dialog.close();
 }
@@ -205,8 +219,16 @@ function saveCreateProduct(event) {
     event.preventDefault(); // Prevent the form from submitting normally
     const dialog = document.getElementById("createDialog");
     const name = document.getElementById("createName").value;
-    const description = document.getElementById("createDescription").value;
+    const price = document.getElementById("createPrice").value;
+    const short_description = document.getElementById("createShortDescription").value;
+    const long_description = document.getElementById("createLongDescription").value;
     const picpath = document.getElementById("createPicpath").value;
+
+    if (price < 0) {
+        showMessage("Set correct price!");
+        dialog.close();
+        return;
+    }
 
     const xhr = new XMLHttpRequest();
     xhr.open('POST', `${API_URL}/${PRODUCTS_URL}/products-create.php`, true);
@@ -218,7 +240,7 @@ function saveCreateProduct(event) {
         }
     };
     xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-    const params = `name=${encodeURIComponent(name)}&description=${encodeURIComponent(description)}&picpath=${encodeURIComponent(picpath)}`;
+    const params = `name=${encodeURIComponent(name)}&price=${encodeURIComponent(price)}&short_description=${encodeURIComponent(short_description)}&long_description=${encodeURIComponent(long_description)}&picpath=${encodeURIComponent(picpath)}`;
     xhr.send(params);
 }
 
@@ -241,9 +263,11 @@ function addToCart(id) {
 function initDetailDialog() {
     const dialog = document.getElementById("detailDialog");
     const closeBtn = document.getElementById("closeDetail");
+    const titleElement = document.getElementById("detailTitle")
     const messageElement = document.getElementById("detailMessage");
 
-    window.showDetail = function (message) {
+    window.showDetail = function (title, message) {
+        titleElement.textContent = title;
         messageElement.textContent = message;
         dialog.showModal();
     };

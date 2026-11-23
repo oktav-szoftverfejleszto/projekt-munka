@@ -81,6 +81,7 @@ function showTable(data) {
         <td>${userName}</td>
         <td>${productName}</td>
         <td>${line.quantity}</td>
+        <td>${line.total_price} HUF</td>
         <td>${line.date}</td>
         <td>${processed}</td>
         <td>${processedAt}</td>
