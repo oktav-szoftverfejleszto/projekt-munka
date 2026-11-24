@@ -8,10 +8,6 @@
     - Ahhoz, hogy a megírt kódok weblapként funkcionáljanak, valakinek futtatnia kell a php fájlokat, ő a becses nevén a webszerver
     - Ezt lehet sokféleképpen (apache server NASról, stb), de tudja a WAMP is lokálban, net nélkül.
 1. Letöltés
-
-
-
-
     - <https://wampserver.aviatechno.net/>
     - Telepítés
 

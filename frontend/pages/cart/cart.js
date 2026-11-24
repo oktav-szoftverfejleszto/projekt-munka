@@ -1,12 +1,12 @@
 import { API_URL, CART_URL, ORDERS_URL } from "../../shared/api.js";
 import { getProductsHelper, getUserDataHelper } from "../../shared/helper.js";
 import { showMessage } from "../../shared/message_window.js";
+import { showToast } from "../../shared/toast_message.js";
 
 "use strict";
 
 let products = [];
 let cartItems = [];
-let userData = {}
 
 const table = document.getElementById("cart-table");
 const message = document.getElementById("no-data");
@@ -31,7 +31,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
     document.getElementById("emptyBtn").addEventListener("click", () => {
         confirmAction(() => {
-            emptyCart();
+            emptyCart("Cart is cleared");
         }, "Are you sure you want to empty the cart?");
     });
 });
@@ -60,18 +60,23 @@ function showTable(data) {
 
     for (const item of cartItems) {
         let productName = "";
+        let price = 0;
+        const quantity = item[1];
         for (const product of products) {
             if (product.id === parseInt(item[0])) {
                 productName = product.name;
+                price = product.price
                 break;
             }
         }
+        const totalPrice = price * quantity;
 
         const row = document.createElement("tr");
         row.dataset.id = item[0];
         row.innerHTML = `
         <td>${productName}</td>
-        <td>${item[1]}</td>
+        <td>${quantity}</td>
+        <td>${totalPrice} HUF</td>
         <td>
             <button class="remove-btn" data-id="${item[0]}">
                 Remove
@@ -135,6 +140,7 @@ function removeCartItem(id) {
     xhr.onreadystatechange = function () {
         if (xhr.readyState === 4 && xhr.status === 200) {
             console.log(`1 pc of product with ID: ${id} removed from cart`);
+            showToast("1 product removed from cart", "info")
             getCartItems();
         }
     };
@@ -154,30 +160,41 @@ async function checkout() {
 
     const user_id = user.user.id;
 
+    console.log("cartItems:", cartItems)
+
     for (const item of cartItems) {
         const product_id = parseInt(item[0]);
         const quantity = item[1];
+
+        let totalPrice = 0;
+
+        for (const product of products) {
+            if (product.id === product_id) {
+                totalPrice = product.price * quantity;
+                break;
+            }
+        }
 
         const xhr = new XMLHttpRequest();
         xhr.open('POST', `${API_URL}/${ORDERS_URL}/orders-create.php`, true);
         xhr.onreadystatechange = function () {
             if (xhr.readyState === 4 && xhr.status === 200) {
-                console.debug("order added")
+                emptyCart("Order sent!");
             }
         };
         xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-        const params = `user_id=${encodeURIComponent(user_id)}&product_id=${encodeURIComponent(product_id)}&quantity=${encodeURIComponent(quantity)}`;
+        const params = `user_id=${encodeURIComponent(user_id)}&product_id=${encodeURIComponent(product_id)}&quantity=${encodeURIComponent(quantity)}&total_price=${encodeURIComponent(totalPrice)}`;
         xhr.send(params);
     }
 }
 
-function emptyCart() {
+function emptyCart(emptyText) {
     const xhr = new XMLHttpRequest();
     xhr.open('GET', `${API_URL}/${CART_URL}/cart-delete.php`, true);
     xhr.onreadystatechange = function () {
         if (xhr.readyState === 4 && xhr.status === 200) {
             getCartItems();
-            showMessage("Cart is cleared");
+            showMessage(emptyText);
         }
     };
     xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');

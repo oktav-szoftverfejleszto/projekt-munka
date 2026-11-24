@@ -63,6 +63,7 @@ $currentPage = $pages[$page];
 
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="/frontend/shared/message_window.css">
+    <link rel="stylesheet" href="/frontend/shared/toast_message.css">
     <link rel="stylesheet" href="<?= htmlspecialchars($currentPage['css']) ?>">
 </head>
 

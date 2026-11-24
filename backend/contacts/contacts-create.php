@@ -2,8 +2,6 @@
 
 require_once "../shared/database_connection.php";
 
-
-
 if (!isset($_SESSION["user"])) {
     http_response_code(401);
     exit();

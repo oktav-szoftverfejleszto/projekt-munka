@@ -1,0 +1,29 @@
+#toast {
+    position: fixed;
+    top: 70px;
+    right: 25px;
+    padding: 14px 22px;
+    border-radius: 6px;
+    color: white;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s;
+}
+
+#toast.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+#toast.success {
+    background: #198754;
+}
+
+#toast.error {
+    background: #dc3545;
+}
+
+#toast.info {
+    background: #0d6efd;
+}
