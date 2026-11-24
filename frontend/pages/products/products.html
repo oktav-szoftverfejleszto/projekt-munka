@@ -12,8 +12,10 @@
     <div id="search">
         <label for="name">Name:</label>
         <input type="text" id="name" placeholder="Search by name...">
-        <label for="description">Description:</label>
-        <input type="text" id="description" placeholder="Search by description...">
+        <label for="short_description">Short Description:</label>
+        <input type="text" id="short_description" placeholder="Search by description...">
+        <label for="cooling_capacity">Cooling Capacity (Watts):</label>
+        <input type="text" id="cooling_capacity" placeholder="Search by cooling capacity...">
         <button class="create-btn" id="createBtn">Create Product</button>
     </div>
 
@@ -23,7 +25,10 @@
             <thead>
                 <tr>
                     <th>Name</th>
-                    <th>Description</th>
+                    <th>Sort Description</th>
+                    <th>Long Description</th>
+                    <th>Cooling Capacity (Watts)</th>
+                    <th>Net Price (HUF)</th>
                     <th>Pic Path </th>
                     <th style="width: 100px;">Actions</th>
                 </tr>
@@ -38,17 +43,32 @@
             <label>
                 Name:
                 <input type="text" id="editName">
-            </label>
+            </label><br>
 
             <label>
-                Description:
-                <input type="text" id="editDescription">
-            </label>
+                Short Description:
+                <input type="text" id="editShortDescription">
+            </label><br>
+
+            <label>
+                Long Description:
+                <input type="text" id="editLongDescription">
+            </label><br>
+
+            <label>
+                Cooling Capacity (Watts):
+                <input type="text" id="editCoolingCapacity">
+            </label><br>
+
+            <label>
+                Net Price (HUF):
+                <input type="text" id="editNetPrice">
+            </label><br>
 
             <label>
                 Pic Path:
                 <input type="text" id="editPicpath">
-            </label>
+            </label><br>
 
 
             <button type="submit">Save</button>
@@ -61,17 +81,32 @@
             <label>
                 Name:
                 <input type="text" id="createName">
-            </label>
+            </label><br>
 
             <label>
-                Description:
-                <input type="text" id="createDescription">
-            </label>
+                Short Description:
+                <input type="text" id="createShortDescription">
+            </label><br>
+
+            <label>
+                Long Description:
+                <input type="text" id="createLongDescription">
+            </label><br>
+
+            <label>
+                Cooling Capacity (Watts):
+                <input type="text" id="createCoolingCapacity">
+            </label><br>
+
+            <label>
+                Net Price (HUF):
+                <input type="text" id="createNetPrice">
+            </label><br>
 
             <label>
                 Pic Path:
                 <input type="text" id="createPicpath">
-            </label>
+            </label><br>
 
             <button type="submit">Save</button>
             <button type="button" id="cancelCreateBtn">Cancel</button>

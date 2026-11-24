@@ -14,10 +14,12 @@ const imgBasePath = "../../../assets/products/"
 
 document.addEventListener("DOMContentLoaded", () => {
     const name = document.getElementById("name");
-    const description = document.getElementById("description");
+    const short_description = document.getElementById("short_description");
+    const cooling_capacity = document.getElementById("cooling_capacity");
 
     name.addEventListener("input", searchProducts);
-    description.addEventListener("input", searchProducts);
+    short_description.addEventListener("input", searchProducts);
+    cooling_capacity.addEventListener("input", searchProducts);
 
     document.getElementById("editForm").addEventListener("submit", saveEditProduct);
     document.getElementById("createForm").addEventListener("submit", saveCreateProduct);
@@ -39,7 +41,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
 function searchProducts() {
     const name = document.getElementById('name').value;
-    const description = document.getElementById('description').value;
+    const short_description = document.getElementById('short_description').value;
+    const cooling_capacity = document.getElementById('cooling_capacity').value;
     const xhr = new XMLHttpRequest();
     xhr.open('POST', `${API_URL}/${PRODUCTS_URL}/products-get.php`, true);
     xhr.onreadystatechange = function () {
@@ -49,7 +52,7 @@ function searchProducts() {
         }
     };
     xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-    const params = `name=${encodeURIComponent(name)}&description=${encodeURIComponent(description)}`;
+    const params = `name=${encodeURIComponent(name)}&short_description=${encodeURIComponent(short_description)}&cooling_capacity=${encodeURIComponent(cooling_capacity)}`;
     xhr.send(params);
 }
 
@@ -77,7 +80,10 @@ async function showTable(inputData) {
         row.dataset.id = line.id;
         row.innerHTML = `
             <td>${line.name}</td>
-            <td>${line.description}</td>
+            <td>${line.short_description}</td>
+            <td>${line.long_description}</td>
+            <td>${line.cooling_capacity}</td>
+            <td>${line.net_price}</td>
             <td>${line.picpath}</td>
             <td>
                 ${userLevel == 2 ? `
@@ -141,10 +147,16 @@ function getProductById(id) {
             const dialog = document.getElementById("editDialog");
             dialog.dataset.id = id.toString();
             const editName = document.getElementById('editName');
-            const editDescription = document.getElementById('editDescription');
+            const editShortDescription = document.getElementById('editShortDescription');
+            const editLongDescription = document.getElementById('editLongDescription');
+            const editCoolingCapacity = document.getElementById('editCoolingCapacity');
+            const editNetPrice = document.getElementById('editNetPrice');
             const editPicpath = document.getElementById('editPicpath');
             editName.value = data.name;
-            editDescription.value = data.description;
+            editShortDescription.value = data.short_description;
+            editLongDescription.value = data.long_description;
+            editCoolingCapacity.value = data.cooling_capacity;
+            editNetPrice.value = data.net_price;
             editPicpath.value = data.picpath;
             dialog.showModal();
         }
@@ -172,7 +184,10 @@ function saveEditProduct(event) {
     const dialog = document.getElementById("editDialog");
     const id = Number(dialog.dataset.id);
     const name = document.getElementById("editName").value;
-    const description = document.getElementById("editDescription").value;
+    const short_description = document.getElementById("editShortDescription").value;
+    const long_description = document.getElementById("editLongDescription").value;
+    const cooling_capacity = document.getElementById("editCoolingCapacity").value;
+    const net_price = document.getElementById("editNetPrice").value;
     const picpath = document.getElementById("editPicpath").value;
     const xhr = new XMLHttpRequest();
     xhr.open('POST', `${API_URL}/${PRODUCTS_URL}/products-update.php?id=` + id, true);
@@ -182,7 +197,7 @@ function saveEditProduct(event) {
         }
     };
     xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-    const params = `name=${encodeURIComponent(name)}&description=${encodeURIComponent(description)}&picpath=${encodeURIComponent(picpath)}`;
+    const params = `name=${encodeURIComponent(name)}&short_description=${encodeURIComponent(short_description)}&long_description=${encodeURIComponent(long_description)}&cooling_capacity=${encodeURIComponent(cooling_capacity)}&net_price=${encodeURIComponent(net_price)}&picpath=${encodeURIComponent(picpath)}`;
     xhr.send(params);
     dialog.close();
 }
@@ -198,7 +213,10 @@ function saveCreateProduct(event) {
     event.preventDefault(); // Prevent the form from submitting normally
     const dialog = document.getElementById("createDialog");
     const name = document.getElementById("createName").value;
-    const description = document.getElementById("createDescription").value;
+    const short_description = document.getElementById("createShortDescription").value;
+    const long_description = document.getElementById("createLongDescription").value;
+    const cooling_capacity = document.getElementById("createCoolingCapacity").value;
+    const net_price = document.getElementById("createNetPrice").value;
     const picpath = document.getElementById("createPicpath").value;
 
     const xhr = new XMLHttpRequest();
@@ -211,7 +229,7 @@ function saveCreateProduct(event) {
         }
     };
     xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-    const params = `name=${encodeURIComponent(name)}&description=${encodeURIComponent(description)}&picpath=${encodeURIComponent(picpath)}`;
+    const params = `name=${encodeURIComponent(name)}&short_description=${encodeURIComponent(short_description)}&long_description=${encodeURIComponent(long_description)}&cooling_capacity=${encodeURIComponent(cooling_capacity)}&net_price=${encodeURIComponent(net_price)}&picpath=${encodeURIComponent(picpath)}`;
     xhr.send(params);
 }
 
