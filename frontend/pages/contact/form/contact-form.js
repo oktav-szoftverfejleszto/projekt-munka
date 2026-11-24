@@ -67,37 +67,34 @@ topicSelect.addEventListener('change', () => {
 });
 
 contactForm.addEventListener('submit', function (event) {
-    console.log("event:", event);
+    event.preventDefault();
 
     if (!validateForm()) {
-        event.preventDefault();
+        return;
     }
 
-    postContantMessage();
+    postContactMessage();
 });
 
 function validateForm() {
-
     let error = '';
 
-
-
-    if (name === '') {
+    if (name.value === '') {
         error += 'Name is required.\n';
     }
-    if (email === '') {
+    if (email.value === '') {
         error += 'Email is required.\n';
     }
-    if (!email.includes('@') || !email.includes('.')) {
+    if (!email.value.includes('@') || !email.value.includes('.')) {
         error += 'Must be valid email address.\n';
     }
-    if (topic === '') {
+    if (topic.value === '') {
         error += 'Topic is required.\n';
     }
-    if (topic === 'product' && product === '') {
+    if (topic.value === 'product' && product.value === '') {
         error += 'Product is required.\n';
     }
-    if (message === '') {
+    if (message.value === '') {
         error += 'Message is required.\n';
     }
 
@@ -109,15 +106,13 @@ function validateForm() {
     }
 }
 
-function postContantMessage() {
-
+function postContactMessage() {
     const xhr = new XMLHttpRequest();
     xhr.open('POST', `${API_URL}/${CONTACTS_URL}/contacts-create.php`, true);
     xhr.onreadystatechange = function () {
         if (xhr.readyState === 4 && xhr.status === 200) {
             const result = JSON.parse(xhr.responseText);
             if (result.success) {
-                window.location.href = "/frontend/index.php?page=products";
                 showMessage("Thank you for your message! We will get back to you soon.");
             } else {
                 showMessage(result.message || "Message failed");

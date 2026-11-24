@@ -17,8 +17,8 @@ export async function getUserDataHelper() {
 
 export async function getUsersHelper() {
     const response = await fetch(`${API_URL}/${USERS_URL}/users-get.php`);
-    const products = await response.json();
-    return products;
+    const users = await response.json();
+    return users;
 
 }
 

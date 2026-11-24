@@ -1,5 +1,7 @@
 import { API_URL, PRODUCTS_URL, CART_URL } from "../../shared/api.js";
 import { getUserDataHelper } from "../../shared/helper.js"
+import { showMessage } from "../../shared/message_window.js";
+import { showToast } from "../../shared/toast_message.js";
 
 "use strict";
 
@@ -31,9 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("cancelCreateBtn").addEventListener("click", () => {
         document.getElementById("createDialog").close();
     });
-    document.getElementById("createBtn").addEventListener("click", () => {
-        showCreateDialog();
-    });
+
     init();
     initTableEvents();
     initDetailDialog();
@@ -70,7 +70,17 @@ async function showTable(inputData) {
         return;
     }
 
+    if (userLevel == 2) {
+        document.getElementById("admin-buttons").innerHTML = `
+            <button class="create-btn" id="createBtn">
+                Create Product
+            </button>
+        `;
 
+        document.getElementById("createBtn").addEventListener("click", () => {
+            showCreateDialog();
+        });
+    }
 
     table.style.display = "table";
     message.style.display = "none";
@@ -103,8 +113,6 @@ async function showTable(inputData) {
 }
 
 
-
-
 function initTableEvents() {
     const tbody = document.getElementById("table-body");
     tbody.addEventListener("click", function (event) {
@@ -132,7 +140,7 @@ function initTableEvents() {
             const details = data.find(item => item.id == id);
             imgSource = imgBasePath + details.picpath
             document.getElementById("detailImage").src = imgSource;
-            window.showDetail(details.description);
+            window.showDetail(details.name, details.long_description);
         }
     });
 }
@@ -189,6 +197,13 @@ function saveEditProduct(event) {
     const cooling_capacity = document.getElementById("editCoolingCapacity").value;
     const net_price = document.getElementById("editNetPrice").value;
     const picpath = document.getElementById("editPicpath").value;
+
+    if (price < 0) {
+        showMessage("Set correct price!");
+        dialog.close();
+        return;
+    }
+
     const xhr = new XMLHttpRequest();
     xhr.open('POST', `${API_URL}/${PRODUCTS_URL}/products-update.php?id=` + id, true);
     xhr.onreadystatechange = function () {
@@ -219,6 +234,12 @@ function saveCreateProduct(event) {
     const net_price = document.getElementById("createNetPrice").value;
     const picpath = document.getElementById("createPicpath").value;
 
+    if (price < 0) {
+        showMessage("Set correct price!");
+        dialog.close();
+        return;
+    }
+
     const xhr = new XMLHttpRequest();
     xhr.open('POST', `${API_URL}/${PRODUCTS_URL}/products-create.php`, true);
     xhr.onreadystatechange = function () {
@@ -233,12 +254,14 @@ function saveCreateProduct(event) {
     xhr.send(params);
 }
 
+
 function addToCart(id) {
     const xhr = new XMLHttpRequest();
     xhr.open('POST', `${API_URL}/${CART_URL}/cart-add.php`, true);
     xhr.onreadystatechange = function () {
         if (xhr.readyState === 4 && xhr.status === 200) {
             console.log(`Product with ID: ${id} added to cart`);
+            showToast("Product added to cart", "success")
         }
     };
     xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
@@ -246,13 +269,15 @@ function addToCart(id) {
     xhr.send(params);
 }
 
+
 function initDetailDialog() {
     const dialog = document.getElementById("detailDialog");
     const closeBtn = document.getElementById("closeDetail");
+    const titleElement = document.getElementById("detailTitle")
     const messageElement = document.getElementById("detailMessage");
 
-
-    window.showDetail = function (message) {
+    window.showDetail = function (title, message) {
+        titleElement.textContent = title;
         messageElement.textContent = message;
         dialog.showModal();
     };

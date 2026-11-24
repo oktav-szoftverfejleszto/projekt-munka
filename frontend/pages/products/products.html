@@ -70,7 +70,6 @@
                 <input type="text" id="editPicpath">
             </label><br>
 
-
             <button type="submit">Save</button>
             <button type="button" id="cancelEditBtn">Cancel</button>
         </form>
@@ -115,13 +114,11 @@
 
     <dialog id="detailDialog">
         <div class="dialog-content">
-            <h3>Product Details</h3>
-
-            <p>Here are the details of the selected product.</p>
-
-            <p id="detailMessage"></p>
+            <h3 id="detailTitle"></h3>
 
             <img id="detailImage" src="" alt="Fancy AC unit" width="320" height="240">
+
+            <p id="detailMessage"></p>
 
             <div class="dialog-actions">
                 <button type="button" id="closeDetail">Close</button>
