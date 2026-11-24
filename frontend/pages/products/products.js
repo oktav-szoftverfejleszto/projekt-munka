@@ -60,8 +60,8 @@ async function showTable(inputData) {
     const table = document.getElementById("products-table");
     const message = document.getElementById("no-data");
     const tbody = document.getElementById("table-body");
-    const user = await getUserDataHelper()
-    const userLevel = user.user.user_level
+    const user = await getUserDataHelper();
+    const userLevel = user.user.user_level;
 
 
     if (inputData.length === 0) {
