@@ -65,7 +65,7 @@ function showTable(data) {
         for (const product of products) {
             if (product.id === parseInt(item[0])) {
                 productName = product.name;
-                price = product.price
+                price = product.net_price
                 break;
             }
         }
@@ -170,7 +170,7 @@ async function checkout() {
 
         for (const product of products) {
             if (product.id === product_id) {
-                totalPrice = product.price * quantity;
+                totalPrice = product.net_price * quantity;
                 break;
             }
         }
@@ -194,7 +194,7 @@ function emptyCart(emptyText) {
     xhr.onreadystatechange = function () {
         if (xhr.readyState === 4 && xhr.status === 200) {
             getCartItems();
-            showMessage(emptyText);
+            showToast(emptyText, "info");
         }
     };
     xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');

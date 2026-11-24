@@ -86,15 +86,16 @@ async function showTable(inputData) {
     message.style.display = "none";
     tbody.innerHTML = "";
     for (const line of inputData) {
+        // console.log("line:", line);
+        const power = line.cooling_capacity / 1000
+        const bruttoprice = Math.round(line.net_price * 1.27)
         const row = document.createElement("tr");
         row.dataset.id = line.id;
         row.innerHTML = `
             <td>${line.name}</td>
             <td>${line.short_description}</td>
-            <td>${line.long_description}</td>
-            <td>${line.cooling_capacity}</td>
-            <td>${line.net_price}</td>
-            <td>${line.picpath}</td>
+            <td>${power} kW</td>
+            <td class="currency">${line.net_price} (Br.:${bruttoprice}) Ft</td>
             <td>
                 ${userLevel == 2 ? `
                     <button class="edit-btn" data-id="${line.id}">Edit</button>

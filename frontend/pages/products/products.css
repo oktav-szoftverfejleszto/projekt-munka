@@ -56,6 +56,7 @@ th {
     border-right: 1px solid #3b6878;
     border-bottom: 3px solid #00a6a6;
 }
+
 /* LAST HEADER CELL */
 th:last-child {
     border-right: none;
@@ -181,4 +182,8 @@ table button:focus-visible {
     #search input {
         width: 100%;
     }
+}
+
+.currency {
+    color: rgb(17, 0, 255);
 }
