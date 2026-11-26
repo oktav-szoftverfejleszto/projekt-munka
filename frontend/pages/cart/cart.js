@@ -78,9 +78,9 @@ function showTable(data) {
         <td>${quantity}</td>
         <td>${totalPrice} HUF</td>
         <td>
-            <button class="remove-btn" data-id="${item[0]}">
-                Remove
-            </button>
+            <button class="decrease-btn" data-id="${item[0]}">-</button>
+            <button class="increase-btn" data-id="${item[0]}">+</button>
+            <button class="remove-btn" data-id="${item[0]}">Remove</button>
         </td>
         `;
         tbody.appendChild(row);
@@ -123,7 +123,21 @@ function initConfirmDialog() {
 
 function tableEventListeners() {
     tbody.addEventListener("click", (event) => {
+        const decreaseBtn = event.target.closest(".decrease-btn");
+        const increaseBtn = event.target.closest(".increase-btn");
         const removeBtn = event.target.closest(".remove-btn");
+
+        if (decreaseBtn) {
+            const productId = decreaseBtn.dataset.id;
+            decreaseCartItem(productId);
+            return;
+        }
+
+        if (increaseBtn) {
+            const productId = increaseBtn.dataset.id;
+            increaseCartItem(productId);
+            return;
+        }
 
         if (removeBtn) {
             const productId = removeBtn.dataset.id;
@@ -133,14 +147,43 @@ function tableEventListeners() {
     })
 }
 
+function decreaseCartItem(id) {
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', `${API_URL}/${CART_URL}/cart-decrease.php`, true);
+    xhr.onreadystatechange = function () {
+        if (xhr.readyState === 4 && xhr.status === 200) {
+            console.log(`Product with ID: ${id} -1 removed from cart`);
+            showToast("One product removed from cart", "success")
+            getCartItems();
+        }
+    };
+    xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+    const params = `product_id=${encodeURIComponent(id)}`;
+    xhr.send(params);
+}
+
+function increaseCartItem(id) {
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', `${API_URL}/${CART_URL}/cart-increase.php`, true);
+    xhr.onreadystatechange = function () {
+        if (xhr.readyState === 4 && xhr.status === 200) {
+            console.log(`Product with ID: ${id} +1 added to cart`);
+            showToast("One product added to cart", "success")
+            getCartItems();
+        }
+    };
+    xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+    const params = `product_id=${encodeURIComponent(id)}`;
+    xhr.send(params);
+}
+
 function removeCartItem(id) {
-    console.log("decrease cart:", id)
     const xhr = new XMLHttpRequest();
     xhr.open('POST', `${API_URL}/${CART_URL}/cart-remove.php?id=` + id, true);
     xhr.onreadystatechange = function () {
         if (xhr.readyState === 4 && xhr.status === 200) {
-            console.log(`1 pc of product with ID: ${id} removed from cart`);
-            showToast("1 product removed from cart", "info")
+            console.log(`All pc(s) of product with ID: ${id} removed from cart`);
+            showToast("This product removed from cart", "info")
             getCartItems();
         }
     };
