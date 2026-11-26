@@ -55,8 +55,13 @@ function showTable(data) {
     if (cartItems.length === 0) {
         table.style.display = "none";
         message.style.display = "flex";
+        document.querySelector(".cart-actions").style.display = "none";
         return;
     }
+
+    message.style.display = "none";
+    table.style.display = "table";
+    document.querySelector(".cart-actions").style.display = "flex";
 
     for (const item of cartItems) {
         let productName = "";
