@@ -101,12 +101,11 @@ async function showTable(inputData) {
                     <button class="edit-btn" data-id="${line.id}">Edit</button>
                     <button class="delete-btn" data-id="${line.id}">Delete</button>
                 ` : ""}
-                <button class="detail-btn" data-id="${line.id}">
-                    Detail
-                </button>
-                <button class="addtocart-btn" data-id="${line.id}">
-                    Add to Cart
-                </button>
+                    <button class="detail-btn" data-id="${line.id}">Detail</button>
+
+                ${userLevel != 2 ? `
+                    <button class="addtocart-btn" data-id="${line.id}">Add to Cart</button>
+                ` : ""}
             </td>
         `;
         tbody.appendChild(row);
