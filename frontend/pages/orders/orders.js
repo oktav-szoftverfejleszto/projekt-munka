@@ -63,6 +63,7 @@ function showTable(data) {
     for (const line of inputData) {
         const row = document.createElement("tr");
         const userName = line.user_name ?? "-";
+        const email = line.email ?? "-";
         const productName = line.product_name ?? "-";
         const processedAt = line.processed_at ?? "-";
         const processedBy = line.processed_by_name ?? "-";
@@ -79,6 +80,7 @@ function showTable(data) {
         row.dataset.id = line.id;
         row.innerHTML = `
         <td>${userName}</td>
+        <td>${email}</td>
         <td>${productName}</td>
         <td>${line.quantity}</td>
         <td>${line.total_price} HUF</td>
@@ -118,6 +120,7 @@ async function loadUsers() {
         const option = document.createElement("option");
         option.value = user.id;
         option.textContent = user.name;
+        option.textContent = user.email;
         userSelect.appendChild(option);
     });
 }

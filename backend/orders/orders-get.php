@@ -9,7 +9,7 @@ $user_id = (int)($_POST["user_id"] ?? 0);
 $product_id = (int)($_POST["product_id"] ?? 0);
 $processed = (int)($_POST["processed"] ?? 0);
 
-$sql = "SELECT orders.*,users.name AS user_name, products.name AS product_name, handler.name AS processed_by_name
+$sql = "SELECT orders.*,users.name AS user_name, users.email AS email, products.name AS product_name, handler.name AS processed_by_name
         FROM orders
         LEFT JOIN users ON orders.user_id = users.id
         LEFT JOIN products ON orders.product_id = products.id
