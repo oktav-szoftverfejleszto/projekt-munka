@@ -134,8 +134,9 @@ table button:focus-visible {
     font-weight: 700;
 }
 
-/* SEARCH INPUTS */
-#search input {
+/* SEARCH INPUTS AND DROPDOWNS */
+#search input,
+#search select {
     width: 220px;
     box-sizing: border-box;
     padding: 10px 13px;
@@ -143,11 +144,19 @@ table button:focus-visible {
     border-radius: 7px;
     background: #ffffff;
     color: #12364a;
+    font-family: 'Segoe UI', Arial, sans-serif;
     font-size: 13px;
+    transition: all 0.2s ease;
 }
 
-/* INPUT FOCUS */
-#search input:focus {
+/* DROPDOWN CURSOR */
+#search select {
+    cursor: pointer;
+}
+
+/* INPUT AND DROPDOWN FOCUS */
+#search input:focus,
+#search select:focus {
     outline: none;
     border-color: #00a6a6;
     box-shadow: 0 0 0 3px rgba(0, 166, 166, 0.12);
@@ -161,11 +170,9 @@ table button:focus-visible {
         margin: 20px 15px;
     }
 
-    #search input {
-        width: 100%;
-    }
+    #search input,
+#search select {
+    width: 100%;
+}
 }
 
-.currency {
-    color: rgb(17, 0, 255);
-}
