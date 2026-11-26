@@ -65,6 +65,7 @@ $currentPage = $pages[$page];
     <link rel="stylesheet" href="/frontend/shared/message_window.css">
     <link rel="stylesheet" href="/frontend/shared/toast_message.css">
     <link rel="stylesheet" href="<?= htmlspecialchars($currentPage['css']) ?>">
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
 </head>
 
 <body>
@@ -73,7 +74,7 @@ $currentPage = $pages[$page];
 
         <header class="navbar">
             <div class="logo">
-                My Website
+                <img src="/assets/logo_feher-sarga.png" alt="My Website">
             </div>
 
             <?php if ($page !== 'login' && $page !== 'registration') : ?>

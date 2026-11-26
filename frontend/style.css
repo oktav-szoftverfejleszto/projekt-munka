@@ -26,11 +26,12 @@ main {
     box-sizing: border-box;
 }
 
-.navbar .logo {
-    color: #ffffff;
-    font-size: 21px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
+.navbar .logo img {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 110px;
+    width: auto;
 }
 
 .navbar nav {
