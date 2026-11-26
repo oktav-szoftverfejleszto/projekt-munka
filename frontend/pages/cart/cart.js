@@ -155,6 +155,7 @@ function decreaseCartItem(id) {
             console.log(`Product with ID: ${id} -1 removed from cart`);
             showToast("One product removed from cart", "success")
             getCartItems();
+            window.dispatchEvent(new Event("cartUpdated"));
         }
     };
     xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
@@ -170,6 +171,7 @@ function increaseCartItem(id) {
             console.log(`Product with ID: ${id} +1 added to cart`);
             showToast("One product added to cart", "success")
             getCartItems();
+            window.dispatchEvent(new Event("cartUpdated"));
         }
     };
     xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
@@ -185,6 +187,7 @@ function removeCartItem(id) {
             console.log(`All pc(s) of product with ID: ${id} removed from cart`);
             showToast("This product removed from cart", "info")
             getCartItems();
+            window.dispatchEvent(new Event("cartUpdated"));
         }
     };
     xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
@@ -238,6 +241,8 @@ function emptyCart(emptyText) {
         if (xhr.readyState === 4 && xhr.status === 200) {
             getCartItems();
             showToast(emptyText, "info");
+            getCartItems();
+            window.dispatchEvent(new Event("cartUpdated"));
         }
     };
     xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');

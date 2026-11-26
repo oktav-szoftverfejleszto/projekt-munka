@@ -257,11 +257,12 @@ function saveCreateProduct(event) {
 
 function addToCart(id) {
     const xhr = new XMLHttpRequest();
-    xhr.open('POST', `${API_URL}/${CART_URL}/cart-add.php`, true);
+    xhr.open('POST', `${API_URL}/${CART_URL}/cart-increase.php`, true);
     xhr.onreadystatechange = function () {
         if (xhr.readyState === 4 && xhr.status === 200) {
             console.log(`Product with ID: ${id} added to cart`);
             showToast("Product added to cart", "success")
+            window.dispatchEvent(new Event("cartUpdated"));
         }
     };
     xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');

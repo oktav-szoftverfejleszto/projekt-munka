@@ -80,7 +80,7 @@ $currentPage = $pages[$page];
             <?php if ($page !== 'login' && $page !== 'registration') : ?>
                 <nav>
                     <a href="?page=products">Products</a>
-                    <a href="?page=cart">Cart</a>
+                    <a href="?page=cart">Cart <span id="cart-count"></span></a>
                     <a href="?page=contact-form">Contact Us</a>
                     <?php if ($userLevel >= 2) : ?>
                         <a href="?page=users">Users</a>
@@ -108,6 +108,7 @@ $currentPage = $pages[$page];
 
     <script type="module" src="/frontend/shared/message_window.js"></script>
     <script type="module" src="<?= htmlspecialchars($currentPage['js']) ?>"></script>
+    <script type="module" src="/frontend/shared/cart_count.js"></script>
 
 </body>
 
