@@ -1,17 +1,103 @@
-div {
-    padding: 20px;
-    border: 1px solid #000000;
-    margin: 10px;
-}
-
+/* TABLE */
 table {
-    width: 600px;
-    border: 1px solid #000000;
-    border-collapse: collapse;
+    width: 100%;
+    max-width: 1200px;
+    margin: 30px auto;
+    border: 1px solid #dcebef;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 8px 25px rgba(16, 46, 64, 0.08);
 }
 
+/* TABLE CELLS */
 td,
 th {
-    border: 1px solid #000000;
-    padding: 3px;
+    padding: 14px 16px;
+    border-bottom: 1px solid #e5eef1;
+    text-align: center;
+    color: #315365;
+    font-size: 14px;
+}
+
+/* TABLE HEADER */
+th {
+    padding: 14px 16px;
+    background: linear-gradient(110deg, #102e40, #17475a);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
+    border-right: 1px solid #3b6878;
+    border-bottom: 3px solid #00a6a6;
+}
+
+/* REMOVE LAST COLUMN BORDER */
+td:last-child,
+th:last-child {
+    border-right: none;
+}
+
+/* ALTERNATING ROW COLORS */
+tbody tr:nth-child(even) {
+    background: #f5fafb;
+}
+
+/* ROW HOVER */
+tbody tr:hover {
+    background: #e5f5f6;
+    transition: background-color 0.2s ease;
+}
+
+/* REMOVE LAST ROW BORDER */
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* TABLE BUTTONS */
+table button {
+    padding: 7px 14px;
+    margin: 3px;
+    border: none;
+    border-radius: 7px;
+    background: #087f91;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(16, 46, 64, 0.12);
+    transition: all 0.2s ease;
+}
+
+/* BUTTON HOVER */
+table button:hover {
+    background: #066b7a;
+    box-shadow: 0 4px 8px rgba(16, 46, 64, 0.18);
+    transform: translateY(-1px);
+}
+
+/* BUTTON ACTIVE */
+table button:active {
+    transform: translateY(0);
+}
+
+/* BUTTON FOCUS */
+table button:focus-visible {
+    outline: 2px solid rgba(0, 166, 166, 0.3);
+    outline-offset: 2px;
+}
+
+/* MOBILE RESPONSIVENESS */
+@media (max-width: 650px) {
+    table {
+        width: 100%;
+        font-size: 13px;
+    }
+
+    td,
+    th {
+        padding: 10px 8px;
+    }
 }
