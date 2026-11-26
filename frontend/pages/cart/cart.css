@@ -214,6 +214,28 @@ tbody tr:hover {
     text-align: center;
 }
 
+/* CONTINUE SHOPPING BUTTON */
+.continue-shopping-btn {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 11px 24px;
+    border-radius: 8px;
+    background: linear-gradient(110deg, #087f91, #00a6a6);
+    color: #ffffff;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 4px 10px rgba(16, 46, 64, 0.15);
+    transition: all 0.2s ease;
+}
+
+.continue-shopping-btn:hover {
+    background: linear-gradient(110deg, #066b7a, #087f91);
+    box-shadow: 0 6px 14px rgba(16, 46, 64, 0.2);
+    transform: translateY(-2px);
+}
+
 /* MOBILE */
 @media (max-width: 650px) {
     .cart-actions {
