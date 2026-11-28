@@ -42,13 +42,13 @@ $pages = [
     ]
 ];
 
-$page = $_GET['page'] ?? 'login';
+$page = $_GET['page'] ?? 'products';
 
 session_start();
 $userLevel = $_SESSION["user"]["user_level"] ?? 0;
 
 if (!array_key_exists($page, $pages)) {
-    $page = 'login';
+    $page = 'products';
 }
 
 $currentPage = $pages[$page];
@@ -59,7 +59,7 @@ $currentPage = $pages[$page];
 
 <head>
     <meta charset="UTF-8">
-    <title>My Website</title>
+    <title>ACES Solution Kft.</title>
 
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="/frontend/shared/message_window.css">
@@ -70,22 +70,35 @@ $currentPage = $pages[$page];
 
 <body>
 
-      <div class="page">
+    <div class="page">
 
         <header class="navbar">
             <div class="logo">
-                <img src="/assets/logo_feher-sarga.png" alt="My Website">
+                <img src="/assets/logo_feher-sarga.png" alt="acessolution_logo">
             </div>
 
             <?php if ($page !== 'login' && $page !== 'registration') : ?>
                 <nav>
                     <a href="?page=products">Products</a>
-                    <a href="?page=cart">Cart <span id="cart-count"></span></a>
                     <a href="?page=contact-form">Contact Us</a>
+
+                    <?php if ($userLevel === 0) : ?>
+                        <a href="?page=login">Login</a>
+                        <a href="?page=registration">Register</a>
+                    <?php endif; ?>
+
+                    <?php if ($userLevel === 1) : ?>
+                        <a href="?page=cart">Cart <span id="cart-count"></span></a>
+                    <?php endif; ?>
+
                     <?php if ($userLevel >= 2) : ?>
                         <a href="?page=users">Users</a>
                         <a href="?page=orders">Orders</a>
                         <a href="?page=contact-table">Contact Table</a>
+                    <?php endif; ?>
+
+                    <?php if ($userLevel > 0) : ?>
+                        <a href="#" id="logoutBtn">Logout</a>
                     <?php endif; ?>
                 </nav>
             <?php endif; ?>
@@ -100,12 +113,13 @@ $currentPage = $pages[$page];
         <div id="messageWindow" class="message-window"></div>
 
         <footer class="footer">
-            <span>© 2026 My Website</span>
+            <span>© 2026 ACES Solution Kft.</span>
             <span>All rights reserved.</span>
         </footer>
 
     </div>
 
+    <script type="module" src="/frontend/shared/logout.js"></script>
     <script type="module" src="/frontend/shared/message_window.js"></script>
     <script type="module" src="<?= htmlspecialchars($currentPage['js']) ?>"></script>
     <script type="module" src="/frontend/shared/cart_count.js"></script>

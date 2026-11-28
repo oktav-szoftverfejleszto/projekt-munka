@@ -5,7 +5,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Users</title>
-    <!-- <link rel="stylesheet" href="users.css"> -->
 </head>
 
 <body>
@@ -20,8 +19,8 @@
         <button class="create-btn" id="createBtn">Create User</button>
     </div>
 
-    <div id="users-list">
-        <p id="no-data" style="display:none;">No data found.</p>
+    <div id="users-list" class="scrollable-table">
+        <p id="no-data" style="display:none;" class="no-data-found">No data found.</p>
         <table id="users-table">
             <thead>
                 <tr>
@@ -52,7 +51,7 @@
                 User Level:
                 <input type="text" id="editUserLevel">
             </label>
-            
+
             <label>
                 Password:
                 <input type="password" id="editUserPassword">
@@ -90,7 +89,20 @@
         </form>
     </dialog>
 
-    <!-- <script type="module" src="./users.js"></script> -->
+    <dialog id="confirmDialog">
+        <div class="dialog-content">
+            <h3>Confirmation</h3>
+
+            <p id="confirmMessage"></p>
+
+            <div class="dialog-actions">
+                <button type="button" id="cancelConfirm">Cancel</button>
+
+                <button type="button" id="confirmAction" class="btn-confirm">Yes</button>
+            </div>
+        </div>
+    </dialog>
+
 </body>
 
 </html>

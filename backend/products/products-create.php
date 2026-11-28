@@ -1,7 +1,7 @@
 <?php
 
 require_once "../shared/database_connection.php";
-require_once "../shared/authorization.php";
+require_once "../shared/admin_authorization.php";
 
 $name = $_POST["name"]; // sent in POST body
 $short_description = $_POST["short_description"];

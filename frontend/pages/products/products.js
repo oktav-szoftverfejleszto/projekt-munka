@@ -37,6 +37,7 @@ document.addEventListener("DOMContentLoaded", () => {
     init();
     initTableEvents();
     initDetailDialog();
+    initConfirmDialog();
 });
 
 function searchProducts() {
@@ -61,12 +62,15 @@ async function showTable(inputData) {
     const message = document.getElementById("no-data");
     const tbody = document.getElementById("table-body");
     const user = await getUserDataHelper();
-    const userLevel = user.user.user_level;
+
+    if (!user) return;
+
+    const userLevel = user.user.user_level || 0;
 
 
     if (inputData.length === 0) {
         table.style.display = "none";
-        message.style.display = "block";
+        message.style.display = "flex";
         return;
     }
 
@@ -103,7 +107,7 @@ async function showTable(inputData) {
                 ` : ""}
                     <button class="detail-btn" data-id="${line.id}">Detail</button>
 
-                ${userLevel != 2 ? `
+                ${userLevel == 1 ? `
                     <button class="addtocart-btn" data-id="${line.id}">Add to Cart</button>
                 ` : ""}
             </td>
@@ -115,6 +119,7 @@ async function showTable(inputData) {
 
 function initTableEvents() {
     const tbody = document.getElementById("table-body");
+
     tbody.addEventListener("click", function (event) {
         const target = event.target;
         const row = target.closest("tr");
@@ -126,10 +131,14 @@ function initTableEvents() {
         const addToCartBtn = event.target.closest(".addtocart-btn");
         const detailBtn = event.target.closest(".detail-btn");
 
-
         if (deleteBtn) {
-            deleteProduct(id);
+            confirmAction(() => deleteProduct(id),
+                "Are you sure you want to delete this product?"
+            );
+            return;
         }
+
+
         if (editBtn) {
             getProductById(id);
         }
@@ -212,7 +221,14 @@ function saveEditProduct(event) {
         }
     };
     xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-    const params = `name=${encodeURIComponent(name)}&short_description=${encodeURIComponent(short_description)}&long_description=${encodeURIComponent(long_description)}&cooling_capacity=${encodeURIComponent(cooling_capacity)}&net_price=${encodeURIComponent(net_price)}&picpath=${encodeURIComponent(picpath)}`;
+    const params = [
+        `name=${encodeURIComponent(name)}`,
+        `short_description=${encodeURIComponent(short_description)}`,
+        `long_description=${encodeURIComponent(long_description)}`,
+        `cooling_capacity=${encodeURIComponent(cooling_capacity)}`,
+        `net_price=${encodeURIComponent(net_price)}`,
+        `&picpath=${encodeURIComponent(picpath)}`
+    ].join("&");
     xhr.send(params);
     dialog.close();
 }
@@ -250,7 +266,14 @@ function saveCreateProduct(event) {
         }
     };
     xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-    const params = `name=${encodeURIComponent(name)}&short_description=${encodeURIComponent(short_description)}&long_description=${encodeURIComponent(long_description)}&cooling_capacity=${encodeURIComponent(cooling_capacity)}&net_price=${encodeURIComponent(net_price)}&picpath=${encodeURIComponent(picpath)}`;
+    const params = [
+        `name=${encodeURIComponent(name)}`,
+        `short_description=${encodeURIComponent(short_description)}`,
+        `long_description=${encodeURIComponent(long_description)}`,
+        `cooling_capacity=${encodeURIComponent(cooling_capacity)}`,
+        `net_price=${encodeURIComponent(net_price)}`,
+        `picpath=${encodeURIComponent(picpath)}`
+    ].join("&");
     xhr.send(params);
 }
 
@@ -285,6 +308,34 @@ function initDetailDialog() {
 
     closeBtn.addEventListener("click", () => {
         dialog.close();
+    });
+}
+
+function initConfirmDialog() {
+    const dialog = document.getElementById("confirmDialog");
+    const cancelBtn = document.getElementById("cancelConfirm");
+    const confirmBtn = document.getElementById("confirmAction");
+
+    let confirmCallback = null;
+
+    window.confirmAction = function (callback, message) {
+        confirmCallback = callback;
+        document.getElementById("confirmMessage").textContent = message;
+        dialog.showModal();
+    };
+
+    cancelBtn.addEventListener("click", () => {
+        confirmCallback = null;
+        dialog.close();
+    });
+
+    confirmBtn.addEventListener("click", async () => {
+        const callback = confirmCallback;
+        confirmCallback = null;
+        dialog.close();
+        if (callback) {
+            await callback();
+        }
     });
 }
 

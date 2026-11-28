@@ -45,7 +45,11 @@ function searchContacts() {
         }
     };
     xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-    const params = `user_id=${encodeURIComponent(userSelect.value)}&product_id=${encodeURIComponent(productSelect.value)}&topic=${encodeURIComponent(topicSelect.value)}`;
+    const params = [
+        `user_id=${encodeURIComponent(userSelect.value)}`,
+        `product_id=${encodeURIComponent(productSelect.value)}`,
+        `topic=${encodeURIComponent(topicSelect.value)}`
+    ].join("&");
     xhr.send(params);
 }
 
@@ -53,7 +57,7 @@ function showTable(data) {
     inputData = data;
     if (inputData.length === 0) {
         table.style.display = "none";
-        message.style.display = "block";
+        message.style.display = "flex";
         return;
     }
 
@@ -63,7 +67,7 @@ function showTable(data) {
     for (const line of inputData) {
         const row = document.createElement("tr");
         const userName = line.user_name ?? "-";
-        const email = line.email ?? "-";
+        const email = line.user_email ?? "-";
         const productName = line.product_name ?? "-";
         const handledAt = line.handled_at ?? "-";
         row.dataset.id = line.id;

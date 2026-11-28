@@ -3,14 +3,24 @@ import { showMessage } from "./message_window.js";
 
 
 export async function getUserDataHelper() {
-    const response = await fetch(`${API_URL}/${USERS_URL}/users-me.php`);
-    const userData = await response.json();
-    if (userData.success == true) {
-        return userData
-    }
-    else {
+    try {
+        const response = await fetch(`${API_URL}/${USERS_URL}/users-me.php`);
+        if (!response.ok) {
+            throw new Error(`HTTP error: ${response.status}`);
+        }
+        const userData = await response.json();
+
+        if (userData.success === true) {
+            return userData;
+        }
+        
         showMessage(userData.message);
-        return false
+        return false;
+
+    } catch (error) {
+        console.error("User data error:", error);
+        showMessage("Unable to retrieve user information.");
+        return false;
     }
 }
 

@@ -1,0 +1,26 @@
+.footer {
+    background: linear-gradient(110deg, #102e40, #17475a);
+    color: #b9d4dd;
+    padding: 10px 40px 10px;
+    display: flex;
+    justify-content: space-between;
+    height: 25px;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-bottom: 35px;
+}
+
+@media (max-width: 600px) {
+    .site-footer {
+        padding: 35px 22px 0;
+    }
+
+
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px 20px 10 px;
+    }
+}

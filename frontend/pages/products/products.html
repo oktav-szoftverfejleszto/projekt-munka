@@ -16,21 +16,18 @@
         <input type="text" id="short_description" placeholder="Search by description...">
         <label for="cooling_capacity">Cooling Capacity (Watts):</label>
         <input type="text" id="cooling_capacity" placeholder="Search by cooling capacity...">
-        <!-- <button class="create-btn" id="createBtn">Create Product</button> -->
         <div id="admin-buttons"></div>
     </div>
 
-    <div id="products-list">
-        <p id="no-data" style="display:none;">No data found.</p>
+    <div id="products-list" class="scrollable-table">
+        <p id="no-data" style="display:none;" class="no-data-found">No data found.</p>
         <table id="products-table">
             <thead>
                 <tr>
                     <th>Name</th>
-                    <th>Sort Description</th>
-                    <!-- <th>Long Description</th> -->
+                    <th>Short Description</th>
                     <th>Cooling Capacity</th>
                     <th>Price</th>
-                    <!-- <th>Pic Path </th> -->
                     <th style="width: 100px;">Actions</th>
                 </tr>
             </thead>
@@ -124,6 +121,20 @@
             <div class="dialog-actions">
                 <button type="button" id="closeDetail">Close</button>
             </div>
+    </dialog>
+
+    <dialog id="confirmDialog">
+        <div class="dialog-content">
+            <h3>Confirmation</h3>
+
+            <p id="confirmMessage"></p>
+
+            <div class="dialog-actions">
+                <button type="button" id="cancelConfirm">Cancel</button>
+
+                <button type="button" id="confirmAction" class="btn-confirm">Yes</button>
+            </div>
+        </div>
     </dialog>
 
 

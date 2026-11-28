@@ -21,7 +21,11 @@ function searchUsers() {
         }
     };
     xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-    const params = `email=${encodeURIComponent(email)}&name=${encodeURIComponent(name)}&user_level=${encodeURIComponent(userLevel)}`;
+    const params = [
+        `email=${encodeURIComponent(email)}`,
+        `name=${encodeURIComponent(name)}`,
+        `user_level=${encodeURIComponent(userLevel)}`
+    ].join("&");
     xhr.send(params);
 }
 
@@ -32,7 +36,7 @@ function showTable(inputData) {
     const tbody = document.getElementById("table-body");
     if (inputData.length === 0) {
         table.style.display = "none";
-        message.style.display = "block";
+        message.style.display = "flex";
         return;
     }
     table.style.display = "table";
@@ -60,9 +64,11 @@ function showTable(inputData) {
 
 
 document.addEventListener("DOMContentLoaded", () => {
+    const name = document.getElementById("name");
     const email = document.getElementById("email");
     const userLevel = document.getElementById("userLevel");
 
+    name.addEventListener("input", searchUsers);
     email.addEventListener("input", searchUsers);
     userLevel.addEventListener("input", searchUsers);
 
@@ -81,6 +87,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     searchUsers(); // load all users immediately
     initTableEvents();
+    initConfirmDialog();
 });
 
 
@@ -88,15 +95,20 @@ function initTableEvents() {
     const tbody = document.getElementById("table-body");
     tbody.addEventListener("click", function (event) {
         const target = event.target;
-        // Find the row that contains the clicked button
         const row = target.closest("tr");
         if (!row)
             return;
-        // Get the hidden ID from the row
         const id = Number(row.dataset.id);
-        if (target.classList.contains("delete-btn")) {
-            deleteUser(id);
+
+        const deleteBtn = event.target.closest(".delete-btn");
+
+        if (deleteBtn) {
+            confirmAction(() => deleteUser(id),
+                "Are you sure you want to delete this user?"
+            );
+            return;
         }
+
         if (target.classList.contains("edit-btn")) {
             getUserById(id);
         }
@@ -158,7 +170,12 @@ function saveEditUser(event) {
         }
     };
     xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-    const params = `name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}&user_level=${encodeURIComponent(userLevel)}&password=${encodeURIComponent(password)}`;
+    const params = [
+        `name=${encodeURIComponent(name)}`,
+        `email=${encodeURIComponent(email)}`,
+        `user_level=${encodeURIComponent(userLevel)}`,
+        `password=${encodeURIComponent(password)}`
+    ].join("&");
     xhr.send(params);
     dialog.close();
 }
@@ -189,6 +206,39 @@ function saveCreateUser(event) {
         }
     };
     xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-    const params = `name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}&user_level=${encodeURIComponent(userLevel)}&password=${encodeURIComponent(password)}`;
+    const params = [
+        `name=${encodeURIComponent(name)}`,
+        `email=${encodeURIComponent(email)}`,
+        `user_level=${encodeURIComponent(userLevel)}`,
+        `password=${encodeURIComponent(password)}`
+    ].join("&");
     xhr.send(params);
+}
+
+function initConfirmDialog() {
+    const dialog = document.getElementById("confirmDialog");
+    const cancelBtn = document.getElementById("cancelConfirm");
+    const confirmBtn = document.getElementById("confirmAction");
+
+    let confirmCallback = null;
+
+    window.confirmAction = function (callback, message) {
+        confirmCallback = callback;
+        document.getElementById("confirmMessage").textContent = message;
+        dialog.showModal();
+    };
+
+    cancelBtn.addEventListener("click", () => {
+        confirmCallback = null;
+        dialog.close();
+    });
+
+    confirmBtn.addEventListener("click", async () => {
+        const callback = confirmCallback;
+        confirmCallback = null;
+        dialog.close();
+        if (callback) {
+            await callback();
+        }
+    });
 }

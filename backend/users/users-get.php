@@ -1,7 +1,7 @@
 <?php
 
 require_once "../shared/database_connection.php";
-require_once "../shared/authorization.php";
+require_once "../shared/admin_authorization.php";
 
 $conn->set_charset("utf8");
 
