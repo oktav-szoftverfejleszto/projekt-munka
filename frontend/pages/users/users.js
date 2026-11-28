@@ -60,9 +60,11 @@ function showTable(inputData) {
 
 
 document.addEventListener("DOMContentLoaded", () => {
+    const name = document.getElementById("name");
     const email = document.getElementById("email");
     const userLevel = document.getElementById("userLevel");
 
+    name.addEventListener("input", searchUsers);
     email.addEventListener("input", searchUsers);
     userLevel.addEventListener("input", searchUsers);
 
