@@ -63,11 +63,13 @@ function showTable(data) {
     for (const line of inputData) {
         const row = document.createElement("tr");
         const userName = line.user_name ?? "-";
+        const email = line.email ?? "-";
         const productName = line.product_name ?? "-";
         const handledAt = line.handled_at ?? "-";
         row.dataset.id = line.id;
         row.innerHTML = `
         <td>${userName}</td>
+        <td>${email}</td>
         <td>${line.topic}</td>
         <td>${productName}</td>
         <td>${handledAt}</td>

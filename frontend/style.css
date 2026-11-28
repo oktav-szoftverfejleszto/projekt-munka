@@ -44,6 +44,12 @@ th {
     font-size: 14px;
 }
 
+.navbar .logo img {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 110px;
+    width: auto;
 /*table header*/
 
 th {

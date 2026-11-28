@@ -101,12 +101,11 @@ async function showTable(inputData) {
                     <button class="edit-btn" data-id="${line.id}">Edit</button>
                     <button class="delete-btn" data-id="${line.id}">Delete</button>
                 ` : ""}
-                <button class="detail-btn" data-id="${line.id}">
-                    Detail
-                </button>
-                <button class="addtocart-btn" data-id="${line.id}">
-                    Add to Cart
-                </button>
+                    <button class="detail-btn" data-id="${line.id}">Detail</button>
+
+                ${userLevel != 2 ? `
+                    <button class="addtocart-btn" data-id="${line.id}">Add to Cart</button>
+                ` : ""}
             </td>
         `;
         tbody.appendChild(row);
@@ -258,11 +257,12 @@ function saveCreateProduct(event) {
 
 function addToCart(id) {
     const xhr = new XMLHttpRequest();
-    xhr.open('POST', `${API_URL}/${CART_URL}/cart-add.php`, true);
+    xhr.open('POST', `${API_URL}/${CART_URL}/cart-increase.php`, true);
     xhr.onreadystatechange = function () {
         if (xhr.readyState === 4 && xhr.status === 200) {
             console.log(`Product with ID: ${id} added to cart`);
             showToast("Product added to cart", "success")
+            window.dispatchEvent(new Event("cartUpdated"));
         }
     };
     xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');

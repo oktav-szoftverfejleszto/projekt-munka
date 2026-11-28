@@ -65,6 +65,7 @@ $currentPage = $pages[$page];
     <link rel="stylesheet" href="/frontend/shared/message_window.css">
     <link rel="stylesheet" href="/frontend/shared/toast_message.css">
     <link rel="stylesheet" href="<?= htmlspecialchars($currentPage['css']) ?>">
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
 </head>
 
 <body>
@@ -73,13 +74,13 @@ $currentPage = $pages[$page];
 
         <header class="navbar">
             <div class="logo">
-                My Website
+                <img src="/assets/logo_feher-sarga.png" alt="My Website">
             </div>
 
             <?php if ($page !== 'login' && $page !== 'registration') : ?>
                 <nav>
                     <a href="?page=products">Products</a>
-                    <a href="?page=cart">Cart</a>
+                    <a href="?page=cart">Cart <span id="cart-count"></span></a>
                     <a href="?page=contact-form">Contact Us</a>
                     <?php if ($userLevel >= 2) : ?>
                         <a href="?page=users">Users</a>
@@ -107,6 +108,7 @@ $currentPage = $pages[$page];
 
     <script type="module" src="/frontend/shared/message_window.js"></script>
     <script type="module" src="<?= htmlspecialchars($currentPage['js']) ?>"></script>
+    <script type="module" src="/frontend/shared/cart_count.js"></script>
 
 </body>
 
