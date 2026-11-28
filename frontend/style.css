@@ -124,16 +124,14 @@ table {
     box-shadow: 0 8px 25px rgba(16, 46, 64, 0.08);
 }
 
-/*table cells*/
-td,
-th {
+/* TABLE CELLS */
+td {
     padding: 14px 16px;
     border-bottom: 1px solid #e5eef1;
     text-align: center;
     color: #315365;
     font-size: 14px;
 }
-
 
 th {
     padding: 10px 10px;
@@ -144,6 +142,7 @@ th {
     text-transform: uppercase;
     border-right: 1px solid #3b6878;
     border-bottom: 3px solid #00a6a6;
+    text-align: center;
 }
 
 /* LAST HEADER CELL */
