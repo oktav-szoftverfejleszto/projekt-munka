@@ -5,7 +5,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Users</title>
-    <!-- <link rel="stylesheet" href="users.css"> -->
 </head>
 
 <body>
@@ -52,7 +51,7 @@
                 User Level:
                 <input type="text" id="editUserLevel">
             </label>
-            
+
             <label>
                 Password:
                 <input type="password" id="editUserPassword">
@@ -90,7 +89,20 @@
         </form>
     </dialog>
 
-    <!-- <script type="module" src="./users.js"></script> -->
+    <dialog id="confirmDialog">
+        <div class="dialog-content">
+            <h3>Confirmation</h3>
+
+            <p id="confirmMessage"></p>
+
+            <div class="dialog-actions">
+                <button type="button" id="cancelConfirm">Cancel</button>
+
+                <button type="button" id="confirmAction" class="btn-confirm">Yes</button>
+            </div>
+        </div>
+    </dialog>
+
 </body>
 
 </html>

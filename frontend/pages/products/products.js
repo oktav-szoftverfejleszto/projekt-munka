@@ -221,7 +221,14 @@ function saveEditProduct(event) {
         }
     };
     xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-    const params = `name=${encodeURIComponent(name)}&short_description=${encodeURIComponent(short_description)}&long_description=${encodeURIComponent(long_description)}&cooling_capacity=${encodeURIComponent(cooling_capacity)}&net_price=${encodeURIComponent(net_price)}&picpath=${encodeURIComponent(picpath)}`;
+    const params = [
+        `name=${encodeURIComponent(name)}`,
+        `short_description=${encodeURIComponent(short_description)}`,
+        `long_description=${encodeURIComponent(long_description)}`,
+        `cooling_capacity=${encodeURIComponent(cooling_capacity)}`,
+        `net_price=${encodeURIComponent(net_price)}`,
+        `&picpath=${encodeURIComponent(picpath)}`
+    ].join("&");
     xhr.send(params);
     dialog.close();
 }
@@ -259,7 +266,14 @@ function saveCreateProduct(event) {
         }
     };
     xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-    const params = `name=${encodeURIComponent(name)}&short_description=${encodeURIComponent(short_description)}&long_description=${encodeURIComponent(long_description)}&cooling_capacity=${encodeURIComponent(cooling_capacity)}&net_price=${encodeURIComponent(net_price)}&picpath=${encodeURIComponent(picpath)}`;
+    const params = [
+        `name=${encodeURIComponent(name)}`,
+        `short_description=${encodeURIComponent(short_description)}`,
+        `long_description=${encodeURIComponent(long_description)}`,
+        `cooling_capacity=${encodeURIComponent(cooling_capacity)}`,
+        `net_price=${encodeURIComponent(net_price)}`,
+        `picpath=${encodeURIComponent(picpath)}`
+    ].join("&");
     xhr.send(params);
 }
 

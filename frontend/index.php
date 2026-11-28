@@ -59,7 +59,7 @@ $currentPage = $pages[$page];
 
 <head>
     <meta charset="UTF-8">
-    <title>Aces Solution Kft.</title>
+    <title>ACES Solution Kft.</title>
 
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="/frontend/shared/message_window.css">
