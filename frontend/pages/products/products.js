@@ -61,7 +61,10 @@ async function showTable(inputData) {
     const message = document.getElementById("no-data");
     const tbody = document.getElementById("table-body");
     const user = await getUserDataHelper();
-    const userLevel = user.user.user_level;
+
+    if (!user) return;
+
+    const userLevel = user.user.user_level || 0;
 
 
     if (inputData.length === 0) {
@@ -103,7 +106,7 @@ async function showTable(inputData) {
                 ` : ""}
                     <button class="detail-btn" data-id="${line.id}">Detail</button>
 
-                ${userLevel != 2 ? `
+                ${userLevel == 1 ? `
                     <button class="addtocart-btn" data-id="${line.id}">Add to Cart</button>
                 ` : ""}
             </td>
