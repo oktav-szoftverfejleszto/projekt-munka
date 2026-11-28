@@ -111,6 +111,11 @@ h1::after {
     border-radius: 4px;
 }
 
+.scrollable-table {
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
 table {
     width: 100%;
     max-width: 1200px;
@@ -126,7 +131,7 @@ table {
 
 /* TABLE CELLS */
 td {
-    padding: 14px 16px;
+    padding: 10px 12px;
     border-bottom: 1px solid #e5eef1;
     text-align: center;
     color: #315365;
@@ -143,10 +148,19 @@ th {
     border-right: 1px solid #3b6878;
     border-bottom: 3px solid #00a6a6;
     text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin-top: 25px;
 }
 
-/* LAST HEADER CELL */
+/* LAST HEADER CELLS */
+th:first-child {
+    border-top-left-radius: 12px;
+}
+
 th:last-child {
+    border-top-right-radius: 12px;
     border-right: none;
 }
 
@@ -235,6 +249,10 @@ table button:focus-visible {
     font-family: 'Segoe UI', Arial, sans-serif;
     font-size: 13px;
     transition: all 0.2s ease;
+}
+
+.no-data-found {
+    justify-content: center;
 }
 
 /* DROPDOWN CURSOR */

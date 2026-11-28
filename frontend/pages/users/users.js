@@ -32,7 +32,7 @@ function showTable(inputData) {
     const tbody = document.getElementById("table-body");
     if (inputData.length === 0) {
         table.style.display = "none";
-        message.style.display = "block";
+        message.style.display = "flex";
         return;
     }
     table.style.display = "table";

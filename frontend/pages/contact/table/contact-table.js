@@ -53,7 +53,7 @@ function showTable(data) {
     inputData = data;
     if (inputData.length === 0) {
         table.style.display = "none";
-        message.style.display = "block";
+        message.style.display = "flex";
         return;
     }
 
