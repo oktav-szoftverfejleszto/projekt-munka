@@ -5,6 +5,9 @@
 @import url("../frontend/shared/css/search.css");
 @import url("../frontend/shared/css/search-bar-button.css");
 @import url("../frontend/shared/css/confirm-dialog.css");
+@import url("../frontend/shared/css/edit-dialog.css");
+@import url("../frontend/shared/css/create-dialog.css");
+@import url("../frontend/shared/css/detail-dialog.css");
 
 
 html,
@@ -20,4 +23,14 @@ body {
 
 main {
     flex: 1 0 auto;
+}
+
+button {
+    background: linear-gradient(110deg, #087f91, #00a6a6);
+    color: #ffffff;
+}
+
+button:hover {
+    background: linear-gradient(110deg, #066b7a, #087f91);
+    transform: translateY(-1px);
 }

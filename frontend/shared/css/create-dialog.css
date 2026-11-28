@@ -1,0 +1,94 @@
+/* create dialog */
+#createDialog {
+    width: min(90%, 500px);
+    max-width: 500px;
+    max-height: 85vh;
+    padding: 0;
+    border: none;
+    border-radius: 12px;
+    background: #fff;
+    color: #333;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+
+#createDialog::backdrop {
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(2px);
+}
+
+/* Form layout */
+#createForm {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 25px;
+    max-height: 85vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+/* Form labels */
+#createForm label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-weight: 600;
+    color: #444;
+}
+
+/* Input fields */
+#createForm input,
+#createForm select,
+#createForm textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    color: #333;
+    background: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#createForm input:focus,
+#createForm select:focus,
+#createForm textarea:focus {
+    outline: none;
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+}
+
+#createForm textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* Buttons */
+#createForm button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+/* Cancel */
+#createForm button[type="button"] {
+    background: #e9ecef;
+    color: #333;
+}
+
+#createForm button[type="button"]:hover {
+    background: #dce0e4;
+}
+
+/* Keyboard focus */
+#createForm button:focus-visible {
+    outline: 3px solid #80bdff;
+    outline-offset: 3px;
+}
