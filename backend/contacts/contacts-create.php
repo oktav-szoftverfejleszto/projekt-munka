@@ -2,22 +2,30 @@
 
 require_once "../shared/database_connection.php";
 
-if (!isset($_SESSION["user"])) {
-    http_response_code(401);
-    exit();
-}
+$userId = $_SESSION["user"]["id"] ?? null;
 
-$userId = $_SESSION["user"]["id"];
-
+$name = trim($_POST["name"] ?? "");
+$email = trim($_POST["email"] ?? "");
 $topic = $_POST["topic"] ?? "";
-$productId = $_POST["product"] ?? "";
+$productId = $_POST["product"] ?? null;
 $message = $_POST["message"] ?? "";
 
-$sql = "insert into contacts (user_id, topic, product_id, message) values (?, ?, ?, ?);";
+// Validate required fields
+if ($name === "" || $email === "" || $message === "") {
+    http_response_code(400);
+    exit("Please fill in all required fields.");
+}
+
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    http_response_code(400);
+    exit("Invalid email address.");
+}
+
+$sql = "INSERT INTO contacts (user_id, user_name, user_email, topic, product_id, message) VALUES (?, ?, ?, ?, ?, ?)";
 
 $stmt = $conn->prepare($sql);
 
-$stmt->bind_param("isis", $userId, $topic, $productId, $message);
+$stmt->bind_param("isssis", $userId, $name, $email, $topic, $productId, $message);
 
 if ($stmt->execute()) {
     echo json_encode([

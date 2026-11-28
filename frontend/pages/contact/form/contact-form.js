@@ -1,5 +1,6 @@
 
-import { API_URL, PRODUCTS_URL, USERS_URL, CONTACTS_URL } from "../../../shared/api.js";
+import { API_URL, CONTACTS_URL } from "../../../shared/api.js";
+import { getUserDataHelper, getProductsHelper } from "../../../shared/helper.js";
 import { showMessage } from "../../../shared/message_window.js";
 
 "use strict";
@@ -14,45 +15,30 @@ let product = document.getElementById('product');
 let message = document.getElementById('message');
 
 
-document.addEventListener("DOMContentLoaded", () => {
-    loadProducts();
-    loadUserData();
+document.addEventListener("DOMContentLoaded", async () => {
+    await loadProducts();
+    await loadUserData();
 });
 
-function loadProducts() {
-    const name = '';
-    const description = '';
-    const xhr = new XMLHttpRequest();
-    xhr.open('POST', `${API_URL}/${PRODUCTS_URL}/products-get.php`, true);
-    xhr.onreadystatechange = function () {
-        if (xhr.readyState === 4 && xhr.status === 200) {
-            const products = JSON.parse(xhr.responseText);
-            console.log("products:", products);
-            for (const product of products) {
-                const option = document.createElement('option');
-                option.value = product.id;
-                option.textContent = product.name;
-                productSelect.appendChild(option);
-            }
-        }
-    };
-    xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-    const params = `name=${encodeURIComponent(name)}&description=${encodeURIComponent(description)}`;
-    xhr.send(params);
+async function loadProducts() {
+    const products = await getProductsHelper();
+    for (const product of products) {
+        const option = document.createElement('option');
+        option.value = product.id;
+        option.textContent = product.name;
+        productSelect.appendChild(option);
+    }
 }
 
-function loadUserData() {
-    const xhr = new XMLHttpRequest();
-    xhr.open('GET', `${API_URL}/${USERS_URL}/users-me.php`, true);
-    xhr.onreadystatechange = function () {
-        if (xhr.readyState === 4 && xhr.status === 200) {
-            const user = JSON.parse(xhr.responseText);
-            console.log("user:", user);
-            name.value = user.user.name;
-            email.value = user.user.email;
-        }
-    };
-    xhr.send();
+async function loadUserData() {
+    const response = await getUserDataHelper();
+
+    if (!response) return;
+
+    if (response.logged_in) {
+        name.value = response.user.name || "";
+        email.value = response.user.email || "";
+    }
 }
 
 topicSelect.addEventListener('change', () => {
@@ -72,6 +58,10 @@ contactForm.addEventListener('submit', function (event) {
     if (!validateForm()) {
         return;
     }
+
+    console.log("name:", name.value)
+    console.log("email:", email.value)
+    console.log("topic:", topic.value)
 
     postContactMessage();
 });
@@ -120,7 +110,12 @@ function postContactMessage() {
         }
     };
     xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-    const params = `topic=${encodeURIComponent(topic.value)}&product=${encodeURIComponent(product.value)}&message=${encodeURIComponent(message.value)}`;
+    const params = [
+        `name=${encodeURIComponent(name.value)}`,
+        `email=${encodeURIComponent(email.value)}`,
+        `topic=${encodeURIComponent(topic.value)}`,
+        `product=${encodeURIComponent(product.value)}`,
+        `message=${encodeURIComponent(message.value)}`
+    ].join("&");
     xhr.send(params);
-
 }

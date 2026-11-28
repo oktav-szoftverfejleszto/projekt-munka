@@ -1,6 +1,7 @@
 <?php
 
 require_once "../shared/database_connection.php";
+require_once "../shared/admin_authorization.php";
 
 $conn->set_charset("utf8");
 
@@ -8,9 +9,8 @@ $user_id = (int)($_POST["user_id"] ?? 0);
 $product_id = (int)($_POST["product_id"] ?? 0);
 $topic = $_POST["topic"] ?? "";
 
-$sql = "SELECT contacts.*,users.name AS user_name, users.email AS email, products.name AS product_name
+$sql = "SELECT contacts.*,products.name AS product_name 
         FROM contacts
-        LEFT JOIN users ON contacts.user_id = users.id
         LEFT JOIN products ON contacts.product_id = products.id
         WHERE
             (? = 0 OR contacts.user_id = ?)
