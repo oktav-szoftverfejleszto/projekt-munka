@@ -3,18 +3,25 @@ import { showMessage } from "./message_window.js";
 
 
 export async function getUserDataHelper() {
-    const response = await fetch(`${API_URL}/${USERS_URL}/users-me.php`);
-    if (response.status === 401) {
-        return {
-            success: true, user: { user_level: 0 }
-        };
+    try {
+        const response = await fetch(`${API_URL}/${USERS_URL}/users-me.php`);
+        if (!response.ok) {
+            throw new Error(`HTTP error: ${response.status}`);
+        }
+        const userData = await response.json();
+
+        if (userData.success === true) {
+            return userData;
+        }
+        
+        showMessage(userData.message);
+        return false;
+
+    } catch (error) {
+        console.error("User data error:", error);
+        showMessage("Unable to retrieve user information.");
+        return false;
     }
-    const userData = await response.json();
-    if (userData.success === true) {
-        return userData;
-    }
-    showMessage(userData.message);
-    return false;
 }
 
 

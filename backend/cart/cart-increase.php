@@ -3,6 +3,7 @@
 $product_id = $_POST['product_id'];
 
 session_start();
+require_once "../shared/user_authorization.php";
 
 if (!isset($_SESSION['cart'])) {
     $_SESSION['cart'] = [];
