@@ -1,0 +1,72 @@
+/* Confirmation dialog */
+#confirmDialog {
+    width: min(90%, 420px);
+    padding: 0;
+    border: none;
+    border-radius: 12px;
+    background: #fff;
+    color: #333;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+#confirmDialog::backdrop {
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(2px);
+}
+
+.dialog-content {
+    padding: 25px;
+}
+
+.dialog-content h3 {
+    margin: 0 0 15px;
+    font-size: 1.3rem;
+}
+
+.dialog-content p {
+    margin: 0 0 25px;
+    line-height: 1.5;
+    color: #666;
+}
+
+.dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.dialog-actions button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+/* Cancel button */
+#cancelConfirm {
+    background: #e9ecef;
+    color: #333;
+}
+
+#cancelConfirm:hover {
+    background: #dce0e4;
+}
+
+/* Confirmation button */
+#confirmAction {
+    background: #dc3545;
+    color: #fff;
+}
+
+#confirmAction:hover {
+    background: #bb2d3b;
+}
+
+/* Keyboard focus */
+.dialog-actions button:focus-visible {
+    outline: 3px solid #80bdff;
+    outline-offset: 3px;
+}
