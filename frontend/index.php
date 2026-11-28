@@ -59,7 +59,7 @@ $currentPage = $pages[$page];
 
 <head>
     <meta charset="UTF-8">
-    <title>My Website</title>
+    <title>Aces Solution Kft.</title>
 
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="/frontend/shared/message_window.css">
@@ -70,11 +70,11 @@ $currentPage = $pages[$page];
 
 <body>
 
-      <div class="page">
+    <div class="page">
 
         <header class="navbar">
             <div class="logo">
-                <img src="/assets/logo_feher-sarga.png" alt="My Website">
+                <img src="/assets/logo_feher-sarga.png" alt="acessolution logo">
             </div>
 
             <?php if ($page !== 'login' && $page !== 'registration') : ?>
@@ -100,7 +100,7 @@ $currentPage = $pages[$page];
         <div id="messageWindow" class="message-window"></div>
 
         <footer class="footer">
-            <span>© 2026 My Website</span>
+            <span>© 2026 ACES Solution Kft.</span>
             <span>All rights reserved.</span>
         </footer>
 
