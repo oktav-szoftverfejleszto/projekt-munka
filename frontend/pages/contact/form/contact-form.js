@@ -70,22 +70,22 @@ function validateForm() {
     let error = '';
 
     if (name.value === '') {
-        error += 'Name is required.\n';
+        error += 'Név megadása kötelező.\n';
     }
     if (email.value === '') {
-        error += 'Email is required.\n';
+        error += 'Email megadása kötelező.\n';
     }
     if (!email.value.includes('@') || !email.value.includes('.')) {
-        error += 'Must be valid email address.\n';
+        error += 'Valós email cím szükséges.\n';
     }
     if (topic.value === '') {
-        error += 'Topic is required.\n';
+        error += 'Téma megadása kötelező.\n';
     }
     if (topic.value === 'product' && product.value === '') {
-        error += 'Product is required.\n';
+        error += 'Termék megadása kötelező.\n';
     }
     if (message.value === '') {
-        error += 'Message is required.\n';
+        error += 'Üzenet megadása kötelező.\n';
     }
 
     if (error == "")

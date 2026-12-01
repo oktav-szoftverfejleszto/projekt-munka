@@ -47,29 +47,30 @@
   - `index.php` --> Kezdőoldal, ami létrehozza a "menü" jellegű megjelenítést, a footert, illetve kezeli az egyes menüpontokhoz a hozzáférést
 - Az egybegyúrt php fileok (amik magukban tartalmazzák a html és javascript kódookat is) inkább minden egyes page-hez dedikált .html, .js és .css file tartozik, ezek "betöltését" is az index.php végzi.
 - Jelenleg létező oldalak és funkciójuk:
-  - Login
+  - **Bejelentkezés**
     - Bejelentkezéshez
-    - A webshop kezdőoldala
-  - Registration
+  - **Regisztráció**
     - Regisztrációhoz
-  - Users
+  - **Felhasználók**
     - User kezeléshez
     - Csak Admin jogkörrel érhető el
-  - Products
+  - **Termékek**
     - Termékeket listázó oldal
-    - Sikeres bejelentkezés után ide irányít az oldal
+    - A Webshop kezdőoldala
+    - Nem igényel bejelentkezést
     - Lehetőség van a termék részleteit megnézni és azt kosárba tenni, illetve keresni
-    - Admin jogkörrel termék szerkesztés és törlés is elérhető
-  - Contact Form
+    - Admin jogkörrel termék `szerkesztés`, `létrehozás` és `törlés` is elérhető
+  - **Kapcsolatok**
     - A személyzettel való kapcsolatfelvételre szolgáló felület
+    - Nem igényel bejelentkezést
     - Választható tematika és termék is
-  - Contact Table
+  - **Kosár**
+    - A `Termékek` oldalon kosárba helyezett termékek összesítése
+    - Lehetőség van a `rendelést leadni`, termékeket `kivenni a kosárból`, de akár az egész kosarat egyben is `törölni`
+  - **Kapcsolatok Tábla**
     - A beérkezett megkeresések listázására és kezelésére szolgáló felület
     - Csak Admin jogkörrel
-  - Cart
-    - A `Products` oldalon kosárba helyezett termékek összesítése
-    - Lehetőség van a rendelést leadni és termékeket kivenni a kosárból
-  - Orders
+  - **Rendelések**
     - A beérkezett rendeléseket összesítő táblázat
     - Lehetőség van egyes rendeléseket törölni, illetve megoldani
     - Csak Admin jogkörrel
@@ -77,7 +78,6 @@
 ### Assets
 
 - A productokhoz tartozó képeket tartalmazza
-- Valószínűleg át lesz helyezve /frontendbe
 
 ### Database
 
@@ -87,9 +87,7 @@
 
 Hátralévő feladatok
 
-- Feltölteni a webshopot tartalommal
-- Valami elfogadható dizájn adni neki
-- Error handling
-- Tesztek (ha kell a feladathoz?)
-- Részletesebb dokumentáció?
-- PPT ?
+- Dokumentáció
+- PPT
+- Teszt doksi
+- GIT format

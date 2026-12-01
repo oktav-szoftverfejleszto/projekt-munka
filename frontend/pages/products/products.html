@@ -4,31 +4,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Products</title>
+    <title>Termékek</title>
 </head>
 
 <body>
-    <h1>Products</h1>
+    <h1>Termékek</h1>
     <div id="search">
-        <label for="name">Name:</label>
-        <input type="text" id="name" placeholder="Search by name...">
-        <label for="short_description">Short Description:</label>
-        <input type="text" id="short_description" placeholder="Search by description...">
-        <label for="cooling_capacity">Cooling Capacity (Watts):</label>
-        <input type="text" id="cooling_capacity" placeholder="Search by cooling capacity...">
+        <label for="name">Név:</label>
+        <input type="text" id="name" placeholder="Keresés név alapján...">
+        <label for="short_description">Rövid Leírás:</label>
+        <input type="text" id="short_description" placeholder="Keresés leírás alapján...">
+        <label for="cooling_capacity">Hűtési Teljesítmény (Watt):</label>
+        <input type="text" id="cooling_capacity" placeholder="Keresés teljesítmény alapján...">
         <div id="admin-buttons"></div>
     </div>
 
     <div id="products-list" class="scrollable-table">
-        <p id="no-data" style="display:none;" class="no-data-found">No data found.</p>
+        <p id="no-data" style="display:none;" class="no-data-found">Nincs találat.</p>
         <table id="products-table">
             <thead>
                 <tr>
-                    <th>Name</th>
-                    <th>Short Description</th>
-                    <th>Cooling Capacity</th>
-                    <th>Price</th>
-                    <th style="width: 100px;">Actions</th>
+                    <th>Név</th>
+                    <th>Rövid Leírás</th>
+                    <th>Hűtési Teljesítmény</th>
+                    <th>Ár</th>
+                    <th style="width: 100px;">Műveletek</th>
                 </tr>
             </thead>
             <tbody id="table-body">
@@ -39,27 +39,27 @@
     <dialog id="editDialog">
         <form id="editForm">
             <label>
-                Name:
+                Név:
                 <input type="text" id="editName">
             </label><br>
 
             <label>
-                Short Description:
+                Rövid Leírás:
                 <input type="text" id="editShortDescription">
             </label><br>
 
             <label>
-                Long Description:
+                Hosszú Leírás:
                 <input type="text" id="editLongDescription">
             </label><br>
 
             <label>
-                Cooling Capacity (Watts):
+                Hűtési Teljesítmény (Watt):
                 <input type="text" id="editCoolingCapacity">
             </label><br>
 
             <label>
-                Net Price (HUF):
+                Nettó Ár (HUF):
                 <input type="text" id="editNetPrice">
             </label><br>
 
@@ -68,35 +68,35 @@
                 <input type="text" id="editPicpath">
             </label><br>
 
-            <button type="submit">Save</button>
-            <button type="button" id="cancelEditBtn">Cancel</button>
+            <button type="submit">Mentés</button>
+            <button type="button" id="cancelEditBtn">Mégse</button>
         </form>
     </dialog>
 
     <dialog id="createDialog">
         <form id="createForm">
             <label>
-                Name:
+                Név:
                 <input type="text" id="createName">
             </label><br>
 
             <label>
-                Short Description:
+                Rövid Leírás:
                 <input type="text" id="createShortDescription">
             </label><br>
 
             <label>
-                Long Description:
+                Hosszú Leírás:
                 <input type="text" id="createLongDescription">
             </label><br>
 
             <label>
-                Cooling Capacity (Watts):
+                Hűtési Teljesítmény (Watt):
                 <input type="text" id="createCoolingCapacity">
             </label><br>
 
             <label>
-                Net Price (HUF):
+                Nettó Ár (HUF):
                 <input type="text" id="createNetPrice">
             </label><br>
 
@@ -105,8 +105,8 @@
                 <input type="text" id="createPicpath">
             </label><br>
 
-            <button type="submit">Save</button>
-            <button type="button" id="cancelCreateBtn">Cancel</button>
+            <button type="submit">Mentés</button>
+            <button type="button" id="cancelCreateBtn">Mégse</button>
         </form>
     </dialog>
 
@@ -119,20 +119,20 @@
             <p id="detailMessage"></p>
 
             <div class="dialog-actions">
-                <button type="button" id="closeDetail">Close</button>
+                <button type="button" id="closeDetail">Bezárás</button>
             </div>
     </dialog>
 
     <dialog id="confirmDialog">
         <div class="dialog-content">
-            <h3>Confirmation</h3>
+            <h3>Megerősítés</h3>
 
             <p id="confirmMessage"></p>
 
             <div class="dialog-actions">
-                <button type="button" id="cancelConfirm">Cancel</button>
+                <button type="button" id="cancelConfirm">Mégse</button>
 
-                <button type="button" id="confirmAction" class="btn-confirm">Yes</button>
+                <button type="button" id="confirmAction" class="btn-confirm">Igen</button>
             </div>
         </div>
     </dialog>

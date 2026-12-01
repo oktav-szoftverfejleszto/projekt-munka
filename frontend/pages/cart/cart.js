@@ -1,6 +1,5 @@
 import { API_URL, CART_URL, ORDERS_URL } from "../../shared/api.js";
 import { getProductsHelper, getUserDataHelper } from "../../shared/helper.js";
-import { showMessage } from "../../shared/message_window.js";
 import { showToast } from "../../shared/toast_message.js";
 
 "use strict";
@@ -27,12 +26,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     document.getElementById("checkoutBtn").addEventListener("click", () => {
         confirmAction(() => {
             checkout();
-        }, "Are you sure you want to place this order?");
+        }, "Biztosan szeretné leadni ezt az rendelést?");
     });
     document.getElementById("emptyBtn").addEventListener("click", () => {
         confirmAction(() => {
-            emptyCart("Cart is cleared");
-        }, "Are you sure you want to empty the cart?");
+            emptyCart("Kosár ürítve");
+        }, "Biztosan szeretné üríteni a kosarat?");
     });
 });
 
@@ -158,7 +157,7 @@ function decreaseCartItem(id) {
     xhr.onreadystatechange = function () {
         if (xhr.readyState === 4 && xhr.status === 200) {
             console.log(`Product with ID: ${id} -1 removed from cart`);
-            showToast("One product removed from cart", "success")
+            showToast("Egy termék eltávolítva a kosárból", "success")
             getCartItems();
             window.dispatchEvent(new Event("cartUpdated"));
         }
@@ -174,7 +173,7 @@ function increaseCartItem(id) {
     xhr.onreadystatechange = function () {
         if (xhr.readyState === 4 && xhr.status === 200) {
             console.log(`Product with ID: ${id} +1 added to cart`);
-            showToast("One product added to cart", "success")
+            showToast("Egy termék hozzáadva a kosárhoz", "success")
             getCartItems();
             window.dispatchEvent(new Event("cartUpdated"));
         }
@@ -190,7 +189,7 @@ function removeCartItem(id) {
     xhr.onreadystatechange = function () {
         if (xhr.readyState === 4 && xhr.status === 200) {
             console.log(`All pc(s) of product with ID: ${id} removed from cart`);
-            showToast("This product removed from cart", "info")
+            showToast("Termék eltávolítva a kosárból", "info")
             getCartItems();
             window.dispatchEvent(new Event("cartUpdated"));
         }
@@ -211,8 +210,6 @@ async function checkout() {
 
     const user_id = user.user.id;
 
-    console.log("cartItems:", cartItems)
-
     for (const item of cartItems) {
         const product_id = parseInt(item[0]);
         const quantity = item[1];
@@ -230,7 +227,7 @@ async function checkout() {
         xhr.open('POST', `${API_URL}/${ORDERS_URL}/orders-create.php`, true);
         xhr.onreadystatechange = function () {
             if (xhr.readyState === 4 && xhr.status === 200) {
-                emptyCart("Order sent!");
+                emptyCart("Rendelés leadva!");
             }
         };
         xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');

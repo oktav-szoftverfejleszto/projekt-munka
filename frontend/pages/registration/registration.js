@@ -8,21 +8,21 @@ function checkRegistration() {
     const minPasswordLength = 4;
 
     if (email.value.trim() === "") {
-        errorMessage += "Email is required.\n";
+        errorMessage += "Email cím megadása kötelező.\n";
     }
     if (!email.value.includes('@') || !email.value.includes('.')) {
-        errorMessage += "Invalid email format.\n";
+        errorMessage += "Valós email cím szükséges!\n";
     }
 
     if (name.value.trim() === "") {
-        errorMessage += "Name is required.\n";
+        errorMessage += "Név megadása kötelező.\n";
     }
 
     if (password.value.length < minPasswordLength) {
-        errorMessage += `Password must be at least ${minPasswordLength} characters long.\n`;
+        errorMessage += `A jelszónak legalább ${minPasswordLength} karakter hosszúnak kell lennie.\n`;
     }
     if (password.value !== confirmPassword.value) {
-        errorMessage += "Passwords do not match.\n";
+        errorMessage += "A jelszavak nem egyeznek.\n";
     }
     if (errorMessage == "")
         return true;

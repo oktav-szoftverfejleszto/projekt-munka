@@ -1,31 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hu">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
+    <title>Bejelentkezés</title>
 </head>
 
 <body>
     <main class="login-container">
         <div id="doboz">
-            <h2>Welcome back</h2>
-            <p class="subtitle">Please enter your details to sign in.</p>
+            <h2>Üdvözöljük újra!</h2>
+            <p class="subtitle">Kérjük, adja meg az adatait.</p>
 
             <form id="loginForm" action="../../backend/account_handling/login.php" method="post">
                 <input type="email" name="email" id="email" required placeholder="Email">
-                <input type="password" name="password" id="password" required placeholder="Password">
-                <button type="submit">Login</button>
+                <input type="password" name="password" id="password" required placeholder="Jelszó">
+                <button type="submit">Bejelentkezés</button>
             </form>
 
             <div class="separator">
-                <span>OR</span>
+                <span>VAGY</span>
             </div>
 
             <p class="register-text">
-                Don't have an account?
-                <a href="?page=registration">Register here</a>
+                Nincs még fiókja?
+                <a href="?page=registration">ITT Regisztrálhat</a>
             </p>
         </div>
     </main>

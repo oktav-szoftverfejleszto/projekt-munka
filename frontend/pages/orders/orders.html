@@ -4,52 +4,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Orders</title>
+    <title>Rendelések</title>
 </head>
 
 <body>
 
-    <h1>Orders</h1>
+    <h1>Rendelések</h1>
     <div id="search">
         <div id="statusContainer">
-            <label for="status">Select status:</label>
+            <label for="status">Státusz kiválasztása:</label>
             <select id="status" name="status" required>
-                <option value="">-- Select a status --</option>
-                <option value="0">Available</option>
-                <option value="1">Processed</option>
+                <option value="">-- Válassz státuszt --</option>
+                <option value="0">Elérhető</option>
+                <option value="1">Feldolgozva</option>
             </select>
         </div>
 
         <div id="userContainer">
-            <label for="user">Select user:</label>
+            <label for="user">Felhasználó kiválasztása:</label>
             <select id="user" name="user">
-                <option value="">-- Select a user --</option>
+                <option value="">-- Válassz felhasználót --</option>
             </select>
         </div>
         <div id="productContainer">
-            <label for="product">Select product:</label>
+            <label for="product">Termék kiválasztása:</label>
             <select id="product" name="product">
-                <option value="">-- Select a product --</option>
+                <option value="">-- Válassz terméket --</option>
             </select>
         </div>
 
     </div>
 
     <div id="orders-list" class="scrollable-table">
-        <p id="no-data" style="display:none;" class="no-data-found">No data found.</p>
+        <p id="no-data" style="display:none;" class="no-data-found">Nem találhatók rendelések.</p>
         <table id="orders-table">
             <thead>
                 <tr>
-                    <th>User Name</th>
-                    <th>User Email</th>
-                    <th>Product Name</th>
-                    <th>Quantity</th>
-                    <th>Total Price</th>
-                    <th>Order Date</th>
-                    <th>Status</th>
-                    <th>Processed at</th>
-                    <th>Processed by</th>
-                    <th style="width: 250px;">Actions</th>
+                    <th>Felhasználó Neve</th>
+                    <th>Felhasználó Email</th>
+                    <th>Termék Neve</th>
+                    <th>Mennyiség</th>
+                    <th>Összeg</th>
+                    <th>Rendelés Dátuma</th>
+                    <th>Státusz</th>
+                    <th>Feldolgozva</th>
+                    <th>Feldolgozta</th>
+                    <th style="width: 250px;">Műveletek</th>
                 </tr>
             </thead>
             <tbody id="table-body">
@@ -60,14 +60,14 @@
 
     <dialog id="confirmDialog">
         <div class="dialog-content">
-            <h3>Confirmation</h3>
+            <h3>Megerősítés</h3>
 
             <p id="confirmMessage"></p>
 
             <div class="dialog-actions">
-                <button type="button" id="cancelConfirm">Cancel</button>
+                <button type="button" id="cancelConfirm">Mégse</button>
 
-                <button type="button" id="confirmAction" class="btn-confirm">Yes</button>
+                <button type="button" id="confirmAction" class="btn-confirm">Igen</button>
             </div>
         </div>
     </dialog>
