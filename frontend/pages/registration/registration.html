@@ -4,48 +4,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registration</title>
+    <title>Regisztráció</title>
 </head>
 
 <body>
     <main class="registration-container">
 
         <div class="registration-form">
-            <h2>Welcome!</h2>
-            <p class="subtitle">Create your account to get started.</p>
+            <h2>Üdvözöljük!</h2>
+            <p class="subtitle">A kezdéshez hozza létre a fiókját!</p>
 
             <form id="registrationForm" action="../../backend/account_handling/registration.php" method="post">
 
                 <div class="form-group">
-                    <label for="name">Name</label>
-                    <input type="text" id="name" name="name" required placeholder="Your name">
+                    <label for="name">Név</label>
+                    <input type="text" id="name" name="name" required placeholder="Az Ön neve">
                 </div>
 
                 <div class="form-group">
-                    <label for="email">Email</label>
-                    <input type="email" id="email" name="email" required placeholder="your@email.com">
+                    <label for="email">Email cím</label>
+                    <input type="email" id="email" name="email" required placeholder="email@cim.hu">
                 </div>
 
                 <div class="form-group">
-                    <label for="password">Password</label>
-                    <input type="password" id="password" name="password" required placeholder="Create a password">
+                    <label for="password">Jelszó</label>
+                    <input type="password" id="password" name="password" required placeholder="Új jelszó">
                 </div>
 
                 <div class="form-group">
-                    <label for="confirmPassword">Confirm password</label>
-                    <input type="password" id="confirmPassword" name="confirmPassword" required placeholder="Repeat your password">
+                    <label for="confirmPassword">Jelszó újra</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required placeholder="Ismételje meg a jelszót">
                 </div>
 
-                <button type="submit">Create account</button>
+                <button type="submit">Fiók létrehozása</button>
             </form>
 
             <div class="separator">
-                <span>OR</span>
+                <span>VAGY</span>
             </div>
 
             <p class="register-text">
-                Already have an account?
-                <a href="?page=login">Sign in here</a>
+                Már rendelkezik fiókkal?
+                <a href="?page=login">Jelentkezzen be!</a>
             </p>
         </div>
     </main>

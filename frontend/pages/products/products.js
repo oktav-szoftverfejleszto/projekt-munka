@@ -77,7 +77,7 @@ async function showTable(inputData) {
     if (userLevel == 2) {
         document.getElementById("admin-buttons").innerHTML = `
             <button class="create-btn" id="createBtn">
-                Create Product
+                Termék Létrehozása
             </button>
         `;
 
@@ -102,13 +102,13 @@ async function showTable(inputData) {
             <td class="currency">${line.net_price} (Br.:${bruttoprice}) Ft</td>
             <td>
                 ${userLevel == 2 ? `
-                    <button class="edit-btn" data-id="${line.id}">Edit</button>
-                    <button class="delete-btn" data-id="${line.id}">Delete</button>
+                    <button class="edit-btn" data-id="${line.id}">Szerkesztés</button>
+                    <button class="delete-btn" data-id="${line.id}">Törlés</button>
                 ` : ""}
-                    <button class="detail-btn" data-id="${line.id}">Detail</button>
+                    <button class="detail-btn" data-id="${line.id}">Részletek</button>
 
                 ${userLevel == 1 ? `
-                    <button class="addtocart-btn" data-id="${line.id}">Add to Cart</button>
+                    <button class="addtocart-btn" data-id="${line.id}">Kosárba</button>
                 ` : ""}
             </td>
         `;
@@ -133,7 +133,7 @@ function initTableEvents() {
 
         if (deleteBtn) {
             confirmAction(() => deleteProduct(id),
-                "Are you sure you want to delete this product?"
+                "Biztosan törölni szeretnéd ezt a terméket?"
             );
             return;
         }
@@ -207,8 +207,8 @@ function saveEditProduct(event) {
     const net_price = document.getElementById("editNetPrice").value;
     const picpath = document.getElementById("editPicpath").value;
 
-    if (price < 0) {
-        showMessage("Set correct price!");
+    if (net_price < 0) {
+        showMessage("A megadott ár nem lehet negatív!");
         dialog.close();
         return;
     }
@@ -250,8 +250,8 @@ function saveCreateProduct(event) {
     const net_price = document.getElementById("createNetPrice").value;
     const picpath = document.getElementById("createPicpath").value;
 
-    if (price < 0) {
-        showMessage("Set correct price!");
+    if (net_price < 0) {
+        showMessage("A megadott ár nem lehet negatív!");
         dialog.close();
         return;
     }
@@ -284,7 +284,7 @@ function addToCart(id) {
     xhr.onreadystatechange = function () {
         if (xhr.readyState === 4 && xhr.status === 200) {
             console.log(`Product with ID: ${id} added to cart`);
-            showToast("Product added to cart", "success")
+            showToast("Termék hozzáadva a kosárhoz", "success")
             window.dispatchEvent(new Event("cartUpdated"));
         }
     };

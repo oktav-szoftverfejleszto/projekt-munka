@@ -4,31 +4,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cart</title>
+    <title>Kosár</title>
 </head>
 
 <body>
-    <h1>Shopping Cart</h1>
+    <h1>Kosár</h1>
 
     <div id="cart-list">
         <div id="no-data" style="display:none;">
     <div class="empty-cart-icon">
         <span>🛒</span>
     </div>
-    <h2>Your cart is empty</h2>
-    <p>Looks like you haven't added anything to your cart yet.</p>
+    <h2>A kosár üres</h2>
+    <p>Úgy tűnik, még nem adott hozzá semmit a kosárhoz.</p>
     <a href="?page=products" class="continue-shopping-btn">
-    Continue shopping
+    Folytatás a vásárlással
 </a>
 
 </div>
         <table id="cart-table">
             <thead>
                 <tr>
-                    <th>Product</th>
-                    <th>Quantity</th>
-                    <th>Price</th>
-                    <th style="width: 100px;">Actions</th>
+                    <th>Termék</th>
+                    <th>Mennyiség</th>
+                    <th>Ár</th>
+                    <th style="width: 100px;">Műveletek</th>
                 </tr>
             </thead>
             <tbody id="table-body">
@@ -36,21 +36,21 @@
         </table>
 
          <div class="cart-actions">
-        <button class="emptycart-btn" id="emptyBtn">Empty Cart</button>
-        <button class="checkout-btn" id="checkoutBtn">Checkout</button>
+        <button class="emptycart-btn" id="emptyBtn">Kosár ürítése</button>
+        <button class="checkout-btn" id="checkoutBtn">Fizetés</button>
     </div>
 </div>
 
     <dialog id="confirmDialog">
         <div class="dialog-content">
-            <h3>Confirmation</h3>
+            <h3>Megerősítés</h3>
 
              <p id="confirmMessage"></p>
 
             <div class="dialog-actions">
-                <button type="button" id="cancelConfirm">Cancel</button>
+                <button type="button" id="cancelConfirm">Mégse</button>
 
-                <button type="button" id="confirmAction" class="btn-confirm">Yes</button>
+                <button type="button" id="confirmAction" class="btn-confirm">Igen</button>
             </div>
         </div>
     </dialog>

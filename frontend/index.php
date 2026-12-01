@@ -55,7 +55,7 @@ $currentPage = $pages[$page];
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hu">
 
 <head>
     <meta charset="UTF-8">
@@ -79,26 +79,26 @@ $currentPage = $pages[$page];
 
             <?php if ($page !== 'login' && $page !== 'registration') : ?>
                 <nav>
-                    <a href="?page=products">Products</a>
-                    <a href="?page=contact-form">Contact Us</a>
+                    <a href="?page=products">Termékek</a>
+                    <a href="?page=contact-form">Kapcsolat</a>
 
                     <?php if ($userLevel === 0) : ?>
-                        <a href="?page=login">Login</a>
-                        <a href="?page=registration">Register</a>
+                        <a href="?page=login">Bejelentkezés</a>
+                        <a href="?page=registration">Regisztráció</a>
                     <?php endif; ?>
 
                     <?php if ($userLevel === 1) : ?>
-                        <a href="?page=cart">Cart <span id="cart-count"></span></a>
+                        <a href="?page=cart">Kosár <span id="cart-count"></span></a>
                     <?php endif; ?>
 
                     <?php if ($userLevel >= 2) : ?>
-                        <a href="?page=users">Users</a>
-                        <a href="?page=orders">Orders</a>
-                        <a href="?page=contact-table">Contact Table</a>
+                        <a href="?page=users">Felhasználók</a>
+                        <a href="?page=orders">Rendelések</a>
+                        <a href="?page=contact-table">Kapcsolat Tábla</a>
                     <?php endif; ?>
 
                     <?php if ($userLevel > 0) : ?>
-                        <a href="#" id="logoutBtn">Logout</a>
+                        <a href="#" id="logoutBtn">Kijelentkezés</a>
                     <?php endif; ?>
                 </nav>
             <?php endif; ?>
@@ -114,7 +114,7 @@ $currentPage = $pages[$page];
 
         <footer class="footer">
             <span>© 2026 ACES Solution Kft.</span>
-            <span>All rights reserved.</span>
+            <span>Minden jog fenntartva.</span>
         </footer>
 
     </div>

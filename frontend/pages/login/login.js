@@ -17,13 +17,13 @@ function validateForm() {
     let error = '';
 
     if (emailInput.value === '') {
-        error += 'Email is required.\n';
+        error += 'Email cím megadása kötelező.\n';
     }
     if (!emailInput.value.includes('@') || !emailInput.value.includes('.')) {
-        error += 'Must be valid email address.\n';
+        error += 'Valós email cím szükséges!\n';
     }
     if (passwordInput.value === '') {
-        error += 'Password is required.\n';
+        error += 'Jelszó megadása kötelező.\n';
     }
 
     if (error == "")
