@@ -87,6 +87,7 @@
 
 Hátralévő feladatok
 
+- Mobilnézet ellenőrzése
 - Dokumentáció
 - PPT
 - Teszt doksi

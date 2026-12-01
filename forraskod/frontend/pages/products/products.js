@@ -11,7 +11,7 @@ export function init() {
 
 let data;
 let imgSource;
-const imgBasePath = "../../../assets/products/"
+const imgBasePath = "../../../forraskod/assets/products/"
 
 
 document.addEventListener("DOMContentLoaded", () => {
