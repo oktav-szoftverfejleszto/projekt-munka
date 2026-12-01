@@ -70,10 +70,10 @@ function showTable(data) {
 
         let processed = '';
         if (line.processed === 1) {
-            processed = 'Processed';
+            processed = 'Feldolgozva';
         }
         else {
-            processed = 'Available';
+            processed = 'Elérhető';
         }
 
 
@@ -90,10 +90,10 @@ function showTable(data) {
         <td>${processedBy}</td>
         <td>
             <button class="delete-btn" data-id="${line.id}">
-                Delete
+                Törlés
             </button>
             <button class="process-btn" data-id="${line.id}">
-                Process
+                Feldolgozás
             </button>
         </td>
         `;
@@ -104,7 +104,7 @@ function showTable(data) {
 async function loadProducts() {
     products = await getProductsHelper();
     const productSelect = document.getElementById("product");
-    productSelect.innerHTML = '<option value="">-- Select a product --</option>';
+    productSelect.innerHTML = '<option value="">-- Válassz terméket --</option>';
     products.forEach(product => {
         const option = document.createElement("option");
         option.value = product.id;
@@ -115,7 +115,7 @@ async function loadProducts() {
 async function loadUsers() {
     users = await getUsersHelper();
     const userSelect = document.getElementById("user");
-    userSelect.innerHTML = '<option value="">-- Select a user --</option>';
+    userSelect.innerHTML = '<option value="">-- Válassz felhasználót --</option>';
     users.forEach(user => {
         const option = document.createElement("option");
         option.value = user.id;
@@ -162,7 +162,7 @@ function tableEventListeners() {
         if (deleteBtn) {
             const orderId = deleteBtn.dataset.id;
             confirmAction(() => deleteOrderItem(orderId),
-                "Are you sure you want to delete this order?"
+                "Biztosan törölni szeretnéd ezt a rendelést?"
             );
             return;
         }
@@ -170,7 +170,7 @@ function tableEventListeners() {
         if (processBtn) {
             const orderId = processBtn.dataset.id;
             confirmAction(() => processOrderItem(orderId),
-                "Are you sure you want to process this order?"
+                "Biztosan szeretnéd feldolgozni ezt a rendelést?"
             );
             return;
         }

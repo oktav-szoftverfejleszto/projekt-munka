@@ -51,10 +51,10 @@ function showTable(inputData) {
             <td>${line.user_level}</td>
             <td>
                 <button class="edit-btn" data-id="${line.id}">
-                    Edit
+                    Szerkesztés
                 </button>
                 <button class="delete-btn" data-id="${line.id}">
-                    Delete
+                    Törlés
                 </button>
             </td>
         `;
@@ -104,7 +104,7 @@ function initTableEvents() {
 
         if (deleteBtn) {
             confirmAction(() => deleteUser(id),
-                "Are you sure you want to delete this user?"
+                "Biztosan törölni szeretnéd ezt a felhasználót?"
             );
             return;
         }

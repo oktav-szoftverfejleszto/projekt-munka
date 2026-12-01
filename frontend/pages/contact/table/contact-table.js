@@ -79,10 +79,10 @@ function showTable(data) {
         <td>${handledAt}</td>
         <td>
             <button class="detail-btn" data-id="${line.id}">
-                Detail
+                Részletek
             </button>
             <button class="mark-btn" data-id="${line.id}">
-                Mark
+                Megjelölés            
             </button>
         </td>
         `;
@@ -95,7 +95,7 @@ async function loadProducts() {
     products = await getProductsHelper();
     console.log("products:", products)
     const productSelect = document.getElementById("product");
-    productSelect.innerHTML = '<option value="">-- Select a product --</option>';
+    productSelect.innerHTML = '<option value="">-- Válassz terméket --</option>';
     products.forEach(product => {
         const option = document.createElement("option");
         option.value = product.id;
@@ -107,7 +107,7 @@ async function loadUsers() {
     users = await getUsersHelper();
     console.log("users:", users)
     const userSelect = document.getElementById("user");
-    userSelect.innerHTML = '<option value="">-- Select a user --</option>';
+    userSelect.innerHTML = '<option value="">-- Válassz felhasználót --</option>';
     users.forEach(user => {
         const option = document.createElement("option");
         option.value = user.id;

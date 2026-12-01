@@ -4,48 +4,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contacts</title>
+    <title>Kapcsolat Tábla</title>
 </head>
 
 <body>
 
-    <h1>Contacts</h1>
+    <h1>Kapcsolat Tábla</h1>
     <div id="search">
         <div id="topicContainer">
-            <label for="topic">Select Topic:</label>
+            <label for="topic">Válassz témát:</label>
             <select id="topic" name="topic" required>
-                <option value="">-- Select a topic --</option>
-                <option value="product">Question about a product</option>
-                <option value="installation">Question about installation</option>
-                <option value="general">General question</option>
+                <option value="">-- Válassz témát --</option>
+                <option value="product">Kérdés egy termékről</option>
+                <option value="installation">Kérdés a telepítésről</option>
+                <option value="general">Általános kérdés</option>
             </select>
         </div>
         <div id="userContainer">
-            <label for="user">Select user:</label>
+            <label for="user">Válassz felhasználót:</label>
             <select id="user" name="user">
-                <option value="">-- Select a user --</option>
+                <option value="">-- Válassz felhasználót --</option>
             </select>
         </div>
         <div id="productContainer">
-            <label for="product">Select product:</label>
+            <label for="product">Válassz terméket:</label>
             <select id="product" name="product">
-                <option value="">-- Select a product --</option>
+                <option value="">-- Válassz terméket --</option>
             </select>
         </div>
 
     </div>
 
     <div id="contacts-list" class="scrollable-table">
-        <p id="no-data" style="display:none;" class="no-data-found">No data found.</p>
+        <p id="no-data" style="display:none;" class="no-data-found">Nincs találat.</p>
         <table id="contacts-table">
             <thead>
                 <tr>
-                    <th>User Name</th>
-                    <th>User Email</th>
-                    <th>Topic</th>
-                    <th>Product Name</th>
-                    <th>Handled at</th>
-                    <th style="width: 100px;">Actions</th>
+                    <th>Felhasználó Neve</th>
+                    <th>Felhasználó Email</th>
+                    <th>Téma</th>
+                    <th>Termék Neve</th>
+                    <th>Feldolgozva</th>
+                    <th style="width: 100px;">Műveletek</th>
                 </tr>
             </thead>
             <tbody id="table-body">
@@ -55,28 +55,28 @@
 
     <dialog id="confirmDialog">
         <div class="dialog-content">
-            <h3>Mark task as handled?</h3>
+            <h3>Feladat megjelölése feldolgozottként?</h3>
 
-            <p>Are you sure you want to mark this task as handled?</p>
+            <p>Biztosan meg szeretnéd jelölni ezt a feladatot feldolgozottként?</p>
 
             <div class="dialog-actions">
-                <button type="button" id="cancelConfirm">Cancel</button>
+                <button type="button" id="cancelConfirm">Mégse</button>
 
-                <button type="button" id="confirmAction" class="btn-confirm">Yes</button>
+                <button type="button" id="confirmAction" class="btn-confirm">Igen</button>
             </div>
         </div>
     </dialog>
 
     <dialog id="detailDialog">
         <div class="dialog-content">
-            <h3>Message Details</h3>
+            <h3>Üzenet részletei</h3>
 
-            <p>Here are the details of the selected message.</p>
+            <p>Itt vannak a kiválasztott üzenet részletei.</p>
 
             <p id="detailMessage"></p>
 
             <div class="dialog-actions">
-                <button type="button" id="closeDetail">Close</button>
+                <button type="button" id="closeDetail">Bezár</button>
             </div>
     </dialog>
 
