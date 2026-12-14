@@ -62,10 +62,10 @@ $currentPage = $pages[$page];
     <title>ACES Solution Kft.</title>
 
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="/frontend/shared/message_window.css">
-    <link rel="stylesheet" href="/frontend/shared/toast_message.css">
+    <link rel="stylesheet" href="../frontend/shared/message_window.css">
+    <link rel="stylesheet" href="../frontend/shared/toast_message.css">
     <link rel="stylesheet" href="<?= htmlspecialchars($currentPage['css']) ?>">
-    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+    <link rel="icon" type="image/x-icon" href="../assets/favicon.ico">
 </head>
 
 <body>
@@ -74,7 +74,7 @@ $currentPage = $pages[$page];
 
         <header class="navbar">
             <div class="logo">
-                <img src="/assets/logo_feher-sarga.png" alt="acessolution_logo">
+                <img src="../assets/logo_feher-sarga.png" alt="acessolution_logo">
             </div>
 
             <?php if ($page !== 'login' && $page !== 'registration') : ?>
@@ -119,10 +119,10 @@ $currentPage = $pages[$page];
 
     </div>
 
-    <script type="module" src="/frontend/shared/logout.js"></script>
-    <script type="module" src="/frontend/shared/message_window.js"></script>
+    <script type="module" src="../frontend/shared/logout.js"></script>
+    <script type="module" src="../frontend/shared/message_window.js"></script>
     <script type="module" src="<?= htmlspecialchars($currentPage['js']) ?>"></script>
-    <script type="module" src="/frontend/shared/cart_count.js"></script>
+    <script type="module" src="../frontend/shared/cart_count.js"></script>
 
 </body>
 
