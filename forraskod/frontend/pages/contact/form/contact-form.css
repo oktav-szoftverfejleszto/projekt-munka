@@ -1,3 +1,10 @@
+/* GLOBAL BOX SIZING */
+#contactForm,
+#contactForm * {
+    box-sizing: border-box;
+}
+
+/* CONTACT FORM */
 #contactForm {
     width: 100%;
     max-width: 600px;
@@ -9,7 +16,8 @@
     box-shadow: 0 12px 35px rgba(16, 46, 64, 0.10);
 }
 
-label {
+/* LABELS */
+#contactForm label {
     display: block;
     margin-bottom: 9px;
     margin-top: 22px;
@@ -18,12 +26,14 @@ label {
     color: #315365;
 }
 
-/* Inputs, dropdowns and textarea */
-input,
-select,
-textarea {
+/* INPUTS, DROPDOWNS AND TEXTAREA */
+#contactForm input,
+#contactForm select,
+#contactForm textarea {
     display: block;
     width: 100%;
+    max-width: 100%;
+    min-width: 0;
     padding: 13px 15px;
     border: 1px solid #d2e2e8;
     border-radius: 8px;
@@ -31,51 +41,53 @@ textarea {
     font-family: inherit;
     background-color: #f8fbfc;
     color: #12364a;
-    transition: border-color 0.2s ease,
-                box-shadow 0.2s ease,
-                background-color 0.2s ease;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
 }
 
-input::placeholder,
-textarea::placeholder {
+#contactForm input::placeholder,
+#contactForm textarea::placeholder {
     color: #9aafba;
 }
 
 /* HOVER EFFECT */
-input:hover,
-select:hover,
-textarea:hover {
+#contactForm input:hover,
+#contactForm select:hover,
+#contactForm textarea:hover {
     border-color: #9bbfc8;
 }
 
-/* Focus effect */
-input:focus,
-select:focus,
-textarea:focus {
+/* FOCUS EFFECT */
+#contactForm input:focus,
+#contactForm select:focus,
+#contactForm textarea:focus {
     outline: none;
     background: #ffffff;
     border-color: #00a6a6;
     box-shadow: 0 0 0 3px rgba(0, 166, 166, 0.12);
 }
 
-/* Message field */
-textarea {
+/* MESSAGE FIELD */
+#contactForm textarea {
     min-height: 150px;
     resize: vertical;
     line-height: 1.6;
 }
 
-/* Disabled product dropdown */
-select:disabled {
+/* DISABLED PRODUCT DROPDOWN */
+#contactForm select:disabled {
     background-color: #edf3f5;
     color: #91a6af;
     cursor: not-allowed;
 }
 
-/* Submit button */
-button[type="submit"] {
+/* SUBMIT BUTTON */
+#contactForm button[type="submit"] {
     display: block;
     width: 100%;
+    max-width: 100%;
     margin-top: 32px;
     padding: 15px;
     border: none;
@@ -86,43 +98,50 @@ button[type="submit"] {
     font-weight: 700;
     cursor: pointer;
     box-shadow: 0 4px 12px rgba(0, 166, 166, 0.20);
-    transition: background 0.2s ease,
-                transform 0.2s ease,
-                box-shadow 0.2s ease;
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
-button[type="submit"]:hover {
+#contactForm button[type="submit"]:hover {
     background: linear-gradient(110deg, #066b7a, #008b91);
     box-shadow: 0 6px 16px rgba(0, 166, 166, 0.28);
     transform: translateY(-2px);
 }
 
-button[type="submit"]:active {
+#contactForm button[type="submit"]:active {
     transform: translateY(0);
 }
 
 /* KEYBOARD ACCESSIBILITY */
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible,
-button[type="submit"]:focus-visible {
+#contactForm input:focus-visible,
+#contactForm select:focus-visible,
+#contactForm textarea:focus-visible,
+#contactForm button[type="submit"]:focus-visible {
     outline: 3px solid rgba(0, 166, 166, 0.25);
     outline-offset: 3px;
 }
 
-/* Mobile responsiveness */
+/* MOBILE RESPONSIVENESS */
 @media (max-width: 600px) {
-    body {
-        padding: 12px;
-    }
 
     #contactForm {
+        width: 100%;
+        max-width: 100%;
         margin: 20px auto;
         padding: 28px 22px;
         border-radius: 13px;
     }
 
-    h1 {
+    #contactForm h1 {
         font-size: 25px;
+    }
+
+    #contactForm input,
+    #contactForm select,
+    #contactForm textarea {
+        width: 100%;
+        min-width: 0;
     }
 }

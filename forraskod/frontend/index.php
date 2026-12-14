@@ -71,14 +71,24 @@ $currentPage = $pages[$page];
 <body>
 
     <div class="page">
-
         <header class="navbar">
             <div class="logo">
-                <img src="../assets/logo_feher-sarga.png" alt="acessolution_logo">
+                <img src="../assets/logo_feher-sarga.png" alt="ACES Solution">
             </div>
 
             <?php if ($page !== 'login' && $page !== 'registration') : ?>
-                <nav>
+                <button
+                    class="hamburger"
+                    id="hamburger"
+                    type="button"
+                    aria-label="Menü megnyitása"
+                    aria-expanded="false"
+                    aria-controls="navbarMenu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <nav id="navbarMenu">
                     <a href="?page=products">Termékek</a>
                     <a href="?page=contact-form">Kapcsolat</a>
 
@@ -123,6 +133,7 @@ $currentPage = $pages[$page];
     <script type="module" src="../frontend/shared/message_window.js"></script>
     <script type="module" src="<?= htmlspecialchars($currentPage['js']) ?>"></script>
     <script type="module" src="../frontend/shared/cart_count.js"></script>
+    <script type="module" src="../frontend/shared/navbar.js"></script>
 
 </body>
 
