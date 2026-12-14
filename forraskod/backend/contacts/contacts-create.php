@@ -7,7 +7,7 @@ $userId = $_SESSION["user"]["id"] ?? null;
 $name = trim($_POST["name"] ?? "");
 $email = trim($_POST["email"] ?? "");
 $topic = $_POST["topic"] ?? "";
-$productId = $_POST["product"] ?? null;
+$productId = !empty($_POST["product"]) ? (int) $_POST["product"] : null;
 $message = $_POST["message"] ?? "";
 
 // Validate required fields

@@ -42,7 +42,7 @@ function login() {
         if (xhr.readyState === 4 && xhr.status === 200) {
             const result = JSON.parse(xhr.responseText);
             if (result.success) {
-                window.location.href = "/frontend/index.php?page=products";
+                window.location.href = "/forraskod/frontend/index.php?page=products";
             } else {
                 showMessage(result.message || "Login failed");
             }

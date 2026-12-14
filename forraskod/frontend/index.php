@@ -62,23 +62,33 @@ $currentPage = $pages[$page];
     <title>ACES Solution Kft.</title>
 
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="/frontend/shared/message_window.css">
-    <link rel="stylesheet" href="/frontend/shared/toast_message.css">
+    <link rel="stylesheet" href="../frontend/shared/message_window.css">
+    <link rel="stylesheet" href="../frontend/shared/toast_message.css">
     <link rel="stylesheet" href="<?= htmlspecialchars($currentPage['css']) ?>">
-    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+    <link rel="icon" type="image/x-icon" href="../assets/favicon.ico">
 </head>
 
 <body>
 
     <div class="page">
-
         <header class="navbar">
             <div class="logo">
-                <img src="/assets/logo_feher-sarga.png" alt="acessolution_logo">
+                <img src="../assets/logo_feher-sarga.png" alt="ACES Solution">
             </div>
 
             <?php if ($page !== 'login' && $page !== 'registration') : ?>
-                <nav>
+                <button
+                    class="hamburger"
+                    id="hamburger"
+                    type="button"
+                    aria-label="Menü megnyitása"
+                    aria-expanded="false"
+                    aria-controls="navbarMenu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <nav id="navbarMenu">
                     <a href="?page=products">Termékek</a>
                     <a href="?page=contact-form">Kapcsolat</a>
 
@@ -119,10 +129,11 @@ $currentPage = $pages[$page];
 
     </div>
 
-    <script type="module" src="/frontend/shared/logout.js"></script>
-    <script type="module" src="/frontend/shared/message_window.js"></script>
+    <script type="module" src="../frontend/shared/logout.js"></script>
+    <script type="module" src="../frontend/shared/message_window.js"></script>
     <script type="module" src="<?= htmlspecialchars($currentPage['js']) ?>"></script>
-    <script type="module" src="/frontend/shared/cart_count.js"></script>
+    <script type="module" src="../frontend/shared/cart_count.js"></script>
+    <script type="module" src="../frontend/shared/navbar.js"></script>
 
 </body>
 

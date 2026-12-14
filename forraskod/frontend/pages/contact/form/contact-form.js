@@ -59,10 +59,6 @@ contactForm.addEventListener('submit', function (event) {
         return;
     }
 
-    console.log("name:", name.value)
-    console.log("email:", email.value)
-    console.log("topic:", topic.value)
-
     postContactMessage();
 });
 
@@ -104,6 +100,8 @@ function postContactMessage() {
             const result = JSON.parse(xhr.responseText);
             if (result.success) {
                 showMessage("Thank you for your message! We will get back to you soon.");
+                document.getElementById('contactForm').reset();
+                topicSelect.dispatchEvent(new Event('change'));
             } else {
                 showMessage(result.message || "Message failed");
             }

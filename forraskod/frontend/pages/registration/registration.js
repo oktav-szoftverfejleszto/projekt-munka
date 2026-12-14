@@ -1,3 +1,5 @@
+import { showMessage } from "../../shared/message_window.js";
+
 function checkRegistration() {
     const email = document.getElementById("email");
     const name = document.getElementById("name");

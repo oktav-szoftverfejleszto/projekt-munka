@@ -31,13 +31,14 @@
 
 ## Felépítés
 
-- `backend`, `frontend`,`assets` és `database` főmappák, értelemszerű tartalommal
+- `adatbazis`, `dokumentum`,`forraskod` és `prezentacio` főmappák,
+- forraskodon belül `assets`, `backend`, `frontend` mappákkal, itt találhatók a forráskódok
 
 ### Backend
 
 - Almappákban az egyes komponensekhez tartozó crud függvények
 - Mellette egy account_handling mappa, ami a `login` és `register` fájlokat tartalmazza
-- A `Shared` mappa a közösen használt fájlokat tartalmazza, mint a mindenhol használt adatbázis kapcsolatokat (`database_connection.php`) és az "authozirációt" megvalósító `authorization.php` fájlt
+- A `Shared` mappa a közösen használt fájlokat tartalmazza, mint a mindenhol használt adatbázis kapcsolatokat (`database_connection.php`) és az "authozirációt" megvalósító `authorization.php` fájlokat
 
 ### Frontend
 
@@ -87,8 +88,5 @@
 
 Hátralévő feladatok
 
-- Mobilnézet ellenőrzése
 - Dokumentáció
 - PPT
-- Teszt doksi
-- GIT format
