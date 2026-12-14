@@ -24,6 +24,26 @@ if ($isError) {
     exit();
 }
 
+// Check whether the email already exists
+$stmt = $conn->prepare("SELECT id FROM users WHERE email = ?");
+
+$stmt->bind_param("s", $email);
+$stmt->execute();
+
+$result = $stmt->get_result();
+
+if ($result->num_rows > 0) {
+    $stmt->close();
+    $conn->close();
+
+    echo "This email address is already registered.";
+    exit();
+}
+
+$stmt->close();
+
+// Insert the new user into the database
+
 $stmt = $conn->prepare("insert into users (email, name, pw_show, pw_hash) VALUES (?, ?, ?, sha2(?, 256));");
 $stmt->bind_param("ssss", $email, $name, $pw, $pw);
 $registrationSuccessful = $stmt->execute();
@@ -32,7 +52,7 @@ $stmt->close();
 $conn->close();
 
 if ($registrationSuccessful) {
-    header("Location: ../../frontend/login/login.html");
+    header("Location: /forraskod/frontend/index.php?page=login");
     exit();
 }
 
